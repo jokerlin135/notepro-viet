@@ -90,3 +90,39 @@ jest.mock('react-native-reanimated', () => {
     },
   };
 });
+
+jest.mock('expo-notifications', () => ({
+  __esModule: true,
+  AndroidImportance: {
+    DEFAULT: 5,
+    HIGH: 6,
+  },
+  AndroidNotificationPriority: {
+    DEFAULT: 'default',
+    HIGH: 'high',
+  },
+  SchedulableTriggerInputTypes: {
+    DATE: 'date',
+  },
+  addNotificationResponseReceivedListener: jest.fn(() => ({
+    remove: jest.fn(),
+  })),
+  cancelAllScheduledNotificationsAsync: jest.fn(async () => undefined),
+  cancelScheduledNotificationAsync: jest.fn(async () => undefined),
+  clearLastNotificationResponse: jest.fn(),
+  getAllScheduledNotificationsAsync: jest.fn(async () => []),
+  getLastNotificationResponse: jest.fn(() => null),
+  getPermissionsAsync: jest.fn(async () => ({
+    canAskAgain: true,
+    granted: true,
+    status: 'granted',
+  })),
+  requestPermissionsAsync: jest.fn(async () => ({
+    canAskAgain: true,
+    granted: true,
+    status: 'granted',
+  })),
+  scheduleNotificationAsync: jest.fn(async (request: { identifier?: string }) => request.identifier ?? 'scheduled'),
+  setNotificationChannelAsync: jest.fn(async () => null),
+  setNotificationHandler: jest.fn(),
+}));
