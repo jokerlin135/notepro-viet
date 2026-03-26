@@ -1,9 +1,9 @@
 ---
 phase: 2
 slug: core-note-features
-status: draft
+status: complete
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -38,15 +38,15 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 2-01-01 | 01 | 1 | HOME-01 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-01-02 | 01 | 1 | HOME-05 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-01-03 | 01 | 1 | HOME-08 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-02-01 | 02 | 1 | NOTE-01 | component | `npm run test:ci -- src/components/editor/__tests__/NoteEditor.test.tsx src/services/__tests__/noteTransforms.test.ts` | ❌ W0 | ⬜ pending |
-| 2-02-02 | 02 | 1 | NOTE-02 | component | `npm run test:ci -- src/components/editor/__tests__/NoteEditor.test.tsx src/services/__tests__/noteTransforms.test.ts` | ❌ W0 | ⬜ pending |
-| 2-02-03 | 02 | 1 | NOTE-07 | unit | `npm run test:ci -- src/services/__tests__/noteTransforms.test.ts` | ❌ W0 | ⬜ pending |
-| 2-03-01 | 03 | 2 | COLOR-01 | component | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-03-02 | 03 | 2 | NOTE-04 | component | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ❌ W0 | ⬜ pending |
-| 2-03-03 | 03 | 2 | COLOR-03 | unit | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ❌ W0 | ⬜ pending |
+| 2-01-01 | 01 | 1 | HOME-01 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ✅ | ✅ green |
+| 2-01-02 | 01 | 1 | HOME-05 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ✅ | ✅ green |
+| 2-01-03 | 01 | 1 | HOME-08 | component | `npm run test:ci -- src/components/home/__tests__/HomeScreen.test.tsx` | ✅ | ✅ green |
+| 2-02-01 | 02 | 1 | NOTE-01 | component | `npm run test:ci -- src/components/editor/__tests__/NoteEditor.test.tsx src/services/__tests__/noteTransforms.test.ts` | ✅ | ✅ green |
+| 2-02-02 | 02 | 1 | NOTE-02 | component | `npm run test:ci -- src/components/editor/__tests__/NoteEditor.test.tsx src/services/__tests__/noteTransforms.test.ts` | ✅ | ✅ green |
+| 2-02-03 | 02 | 1 | NOTE-07 | unit | `npm run test:ci -- src/services/__tests__/noteTransforms.test.ts` | ✅ | ✅ green |
+| 2-03-01 | 03 | 2 | COLOR-01 | component | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ✅ | ✅ green |
+| 2-03-02 | 03 | 2 | NOTE-04 | component | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ✅ | ✅ green |
+| 2-03-03 | 03 | 2 | COLOR-03 | unit | `npm run test:ci -- src/components/note/__tests__/NoteActions.test.tsx` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -54,10 +54,10 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `src/components/home/__tests__/HomeScreen.test.tsx` — home shell, empty state, and card rendering verification
-- [ ] `src/components/editor/__tests__/NoteEditor.test.tsx` — note editing and type-switch behavior
-- [ ] `src/components/note/__tests__/NoteActions.test.tsx` — color picker and delete flow verification
-- [ ] `src/services/__tests__/noteTransforms.test.ts` — checklist/text conversion and color helper semantics
+- [x] `src/components/home/__tests__/HomeScreen.test.tsx` — home shell, empty state, and card rendering verification
+- [x] `src/components/editor/__tests__/NoteEditor.test.tsx` — note editing and type-switch behavior
+- [x] `src/components/note/__tests__/NoteActions.test.tsx` — color picker and delete flow verification
+- [x] `src/services/__tests__/noteTransforms.test.ts` — checklist/text conversion and color helper semantics
 
 ---
 
@@ -80,4 +80,4 @@ created: 2026-03-26
 - [x] Feedback latency < 20s
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete
