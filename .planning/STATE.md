@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 |-------|-------|
 | Phase | 1 |
 | Name | Project Setup & Foundation |
-| Status | NOT STARTED |
+| Status | READY TO PLAN |
 | Goal | Expo project, data model, storage, design tokens |
 
 ## Phase History
@@ -26,6 +26,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 |-------|----------|---------|
 | Init | Use `@dqcai/vn-lunar` instead of `lunar-calendar` (research finding) | — Pending |
 | Init | 7-phase roadmap with Standard granularity | — Pending |
+| 1 | Lock v1 in-app display name as `NotePro` | — Locked |
+| 1 | Build full v1-ready `Note` schema in foundation | — Locked |
+
+## Session Continuity
+
+Last session: 2026-03-26 19:19 +07
+Stopped at: Phase 1 context gathered
+Resume file: .planning/phases/01-project-setup-foundation/01-CONTEXT.md
 
 ---
-*Last updated: 2026-03-26 after project initialization*
+*Last updated: 2026-03-26 after Phase 1 context capture*
