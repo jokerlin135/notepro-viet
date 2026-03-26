@@ -14,12 +14,14 @@ import {
 import { AppScreen } from '../ui/AppScreen';
 import { AppText } from '../ui/AppText';
 import { ChecklistNoteBody } from './ChecklistNoteBody';
+import { ReminderSummaryCard } from '../reminder/ReminderSummaryCard';
 import { TextNoteBody } from './TextNoteBody';
 
 type NoteEditorScreenProps = {
   noteId: string;
   onBack: () => void;
   onOpenColorPicker: () => void;
+  onOpenReminder: () => void;
   onRequestDelete: () => void;
 };
 
@@ -27,6 +29,7 @@ export function NoteEditorScreen({
   noteId,
   onBack,
   onOpenColorPicker,
+  onOpenReminder,
   onRequestDelete,
 }: NoteEditorScreenProps) {
   const note = useNoteStore((state) => state.notes.find((entry) => entry.id === noteId));
@@ -145,9 +148,19 @@ export function NoteEditorScreen({
               value={note.body}
             />
           )}
+
+          {note.reminder != null ? <ReminderSummaryCard reminder={note.reminder} /> : null}
         </ScrollView>
 
         <View style={styles.actionRow}>
+          <Pressable onPress={onOpenReminder} style={styles.actionButton} testID="open-reminder-button">
+            <AppText
+              color={note.reminder != null ? colors.brandRedDark : colors.textPrimary}
+              variant="helperText"
+            >
+              {note.reminder != null ? 'Sửa ngày giỗ' : 'Ngày giỗ'}
+            </AppText>
+          </Pressable>
           <Pressable onPress={onOpenColorPicker} style={styles.actionButton} testID="open-color-picker-button">
             <View style={[styles.colorSwatch, { backgroundColor: note.color }]} />
             <AppText variant="helperText">Màu</AppText>

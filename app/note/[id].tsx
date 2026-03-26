@@ -58,6 +58,12 @@ export default function NoteEditorRoute() {
         noteId={noteId}
         onBack={() => router.back()}
         onOpenColorPicker={() => setColorPickerVisible(true)}
+        onOpenReminder={() =>
+          router.push({
+            pathname: '/note/[id]/reminder',
+            params: { id: noteId },
+          })
+        }
         onRequestDelete={() => setDeleteDialogVisible(true)}
       />
       <ColorPickerSheet
