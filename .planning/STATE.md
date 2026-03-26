@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Phase 5 context gathered, ready for planning
-last_updated: "2026-03-26T18:07:18Z"
+stopped_at: Phase 5 planned, ready to execute
+last_updated: "2026-03-26T18:08:58Z"
 progress:
   total_phases: 7
   completed_phases: 4
-  total_plans: 12
+  total_plans: 15
   completed_plans: 12
 ---
 
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 |-------|-------|
 | Phase | 5 |
 | Name | Home Screen Polish |
-| Status | READY FOR PLANNING |
+| Status | READY TO EXECUTE |
 | Goal | Home sorting, lunar header, share card, and return-path polish |
 
 ## Phase History
@@ -57,6 +57,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 4 | Plan 03 complete | Permission UX, lifecycle re-schedule, and deep links are in place |
 | 4 | Phase complete | Ready to move into Phase 5 home screen polish |
 | 5 | Context gathered | Ready for Phase 5 planning |
+| 5 | Planned | Ready to execute 3 plans across 2 waves |
 
 ## Decisions Log
 
@@ -77,12 +78,13 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 3 | Lock conditional leap-month checkbox plus day-clamp fallback behavior | — Locked |
 | 3 | Plan Phase 3 as 3 plans across 2 waves | — Locked |
 | 4 | Plan Phase 4 as 3 plans across 2 waves | — Locked |
+| 5 | Plan Phase 5 as 3 plans across 2 waves | — Locked |
 
 ## Session Continuity
 
-Last session: 2026-03-27 01:07 +07
-Stopped at: Phase 5 context gathered, ready for planning
-Resume file: .planning/phases/05-home-screen-polish/05-CONTEXT.md
+Last session: 2026-03-27 01:08 +07
+Stopped at: Phase 5 planned, ready to execute
+Resume file: .planning/phases/05-home-screen-polish/05-01-PLAN.md
 
 ---
-*Last updated: 2026-03-27 after Phase 5 context gathering*
+*Last updated: 2026-03-27 after Phase 5 planning*
