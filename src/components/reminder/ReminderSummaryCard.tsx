@@ -6,14 +6,17 @@ import {
   formatLunarReminderLabel,
   getLunarPickerState,
 } from '../../services/lunar/lunarPicker';
+import { isPrepReminderSuppressed } from '../../services/notifications/notificationScheduler';
 import { AppText } from '../ui/AppText';
 
 type ReminderSummaryCardProps = {
+  prepDaysBefore?: number | null;
   reminder: LunarReminder;
   solarYear?: number;
 };
 
 export function ReminderSummaryCard({
+  prepDaysBefore,
   reminder,
   solarYear = new Date().getFullYear(),
 }: ReminderSummaryCardProps) {
@@ -34,6 +37,24 @@ export function ReminderSummaryCard({
       </AppText>
       <AppText color={colors.brandRedDark} testID="reminder-summary-preview" variant="helperText">
         {pickerState.previewText}
+      </AppText>
+      <AppText testID="reminder-summary-main" variant="helperText">
+        Nhắc chính: trước {reminder.daysBeforeAlert} ngày lúc 07:00
+      </AppText>
+      <AppText
+        color={
+          isPrepReminderSuppressed(reminder.daysBeforeAlert, prepDaysBefore)
+            ? colors.warning
+            : colors.textSecondary
+        }
+        testID="reminder-summary-prep"
+        variant="helperText"
+      >
+        {prepDaysBefore == null
+          ? 'Nhắc chuẩn bị: Tắt'
+          : isPrepReminderSuppressed(reminder.daysBeforeAlert, prepDaysBefore)
+            ? `Nhắc chuẩn bị: trước ${prepDaysBefore} ngày (không gửi)`
+            : `Nhắc chuẩn bị: trước ${prepDaysBefore} ngày`}
       </AppText>
     </View>
   );

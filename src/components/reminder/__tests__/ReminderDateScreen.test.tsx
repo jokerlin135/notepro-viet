@@ -22,9 +22,13 @@ describe('ReminderDateScreen', () => {
     fireEvent.press(getByTestId('save-reminder-button'));
 
     expect(onConfirm).toHaveBeenCalledWith({
-      isLeapMonth: false,
-      lunarDay: 29,
-      lunarMonth: 2,
+      daysBeforeAlert: 3,
+      prepDaysBefore: 3,
+      selection: {
+        isLeapMonth: false,
+        lunarDay: 29,
+        lunarMonth: 2,
+      },
     });
   });
 
@@ -48,5 +52,27 @@ describe('ReminderDateScreen', () => {
     fireEvent.press(getByTestId('leap-month-toggle'));
 
     expect(getByText('Năm nay: 25/07/2025')).toBeTruthy();
+  });
+
+  it('updates reminder timing controls and marks prep reminders as suppressed when needed', () => {
+    const { getByTestId } = render(
+      <ReminderDateScreen
+        initialDaysBeforeAlert={7}
+        initialPrepDaysBefore={3}
+        initialSelection={{ isLeapMonth: false, lunarDay: 1, lunarMonth: 5 }}
+        onBack={jest.fn()}
+        onConfirm={jest.fn()}
+        solarYear={2025}
+      />
+    );
+
+    expect(getByTestId('main-reminder-summary').props.children).toContain(7);
+    expect(String(getByTestId('prep-reminder-summary').props.children)).toContain('3 ngày');
+
+    fireEvent.press(getByTestId('main-reminder-option-3'));
+    fireEvent.press(getByTestId('prep-reminder-option-7'));
+
+    expect(getByTestId('main-reminder-summary').props.children).toContain(3);
+    expect(String(getByTestId('prep-reminder-summary').props.children)).toContain('không gửi');
   });
 });

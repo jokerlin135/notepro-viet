@@ -11,20 +11,50 @@ import {
   getLunarPickerState,
   normalizeLunarSelection,
 } from '../../services/lunar/lunarPicker';
+import { isPrepReminderSuppressed } from '../../services/notifications/notificationScheduler';
 import { AppScreen } from '../ui/AppScreen';
 import { AppText } from '../ui/AppText';
 import { LeapMonthToggle } from './LeapMonthToggle';
 import { LunarWheelPicker } from './LunarWheelPicker';
+import {
+  ReminderTimingSelector,
+  type ReminderTimingSelectorOption,
+} from './ReminderTimingSelector';
+
+export type ReminderScreenValue = {
+  daysBeforeAlert: 1 | 3 | 7;
+  prepDaysBefore: number | null;
+  selection: LunarSelection;
+};
 
 type ReminderDateScreenProps = {
+  initialDaysBeforeAlert?: 1 | 3 | 7;
+  initialPrepDaysBefore?: number | null;
   initialSelection?: LunarSelection;
   noteTitle?: string;
   onBack: () => void;
-  onConfirm: (selection: LunarSelection) => void;
+  onConfirm: (value: ReminderScreenValue) => void;
   solarYear?: number;
 };
 
+const MAIN_REMINDER_OPTIONS: ReminderTimingSelectorOption<1 | 3 | 7>[] = [
+  { label: '1', value: 1 },
+  { label: '3', value: 3 },
+  { label: '7', value: 7 },
+];
+
+const PREP_REMINDER_OPTIONS: ReminderTimingSelectorOption<number | null>[] = [
+  { label: '1', value: 1 },
+  { label: '2', value: 2 },
+  { label: '3', value: 3 },
+  { label: '5', value: 5 },
+  { label: '7', value: 7 },
+  { label: 'Tắt', value: null },
+];
+
 export function ReminderDateScreen({
+  initialDaysBeforeAlert = 3,
+  initialPrepDaysBefore = 3,
   initialSelection,
   noteTitle,
   onBack,
@@ -37,6 +67,8 @@ export function ReminderDateScreen({
       ? createInitialReminderSelection(undefined, new Date(currentSolarYear, 0, 1))
       : normalizeLunarSelection(initialSelection, currentSolarYear)
   );
+  const [daysBeforeAlert, setDaysBeforeAlert] = useState<1 | 3 | 7>(initialDaysBeforeAlert);
+  const [prepDaysBefore, setPrepDaysBefore] = useState<number | null>(initialPrepDaysBefore);
 
   const pickerState = useMemo(
     () => getLunarPickerState(selection, currentSolarYear),
@@ -50,6 +82,7 @@ export function ReminderDateScreen({
     () => getLunarMonthOptions(),
     []
   );
+  const prepReminderSuppressed = isPrepReminderSuppressed(daysBeforeAlert, prepDaysBefore);
 
   const updateSelection = (nextSelection: LunarSelection) => {
     setSelection(normalizeLunarSelection(nextSelection, currentSolarYear));
@@ -122,10 +155,58 @@ export function ReminderDateScreen({
             {pickerState.previewText}
           </AppText>
         </View>
+
+        <ReminderTimingSelector
+          helperText="Nhắc chính luôn lặp lại theo năm. Giờ nhắc cố định lúc 07:00."
+          onSelect={setDaysBeforeAlert}
+          options={MAIN_REMINDER_OPTIONS}
+          selectedValue={daysBeforeAlert}
+          testIDPrefix="main-reminder"
+          title="Nhắc trước"
+        />
+
+        <ReminderTimingSelector
+          helperText={
+            prepReminderSuppressed
+              ? 'Nhắc chuẩn bị sẽ không gửi nếu trùng hoặc sau nhắc chính.'
+              : 'Nhắc chuẩn bị gửi riêng để bạn có thời gian lo trước.'
+          }
+          onSelect={setPrepDaysBefore}
+          options={PREP_REMINDER_OPTIONS}
+          selectedValue={prepDaysBefore}
+          testIDPrefix="prep-reminder"
+          title="Nhắc chuẩn bị"
+        />
+
+        <View style={styles.timingSummaryCard}>
+          <AppText color={colors.textSecondary} variant="helperText">
+            Lịch nhắc
+          </AppText>
+          <AppText testID="main-reminder-summary" variant="noteTitle">
+            Nhắc chính: trước {daysBeforeAlert} ngày
+          </AppText>
+          <AppText
+            color={prepReminderSuppressed ? colors.warning : colors.textSecondary}
+            testID="prep-reminder-summary"
+            variant="helperText"
+          >
+            {prepDaysBefore == null
+              ? 'Nhắc chuẩn bị: Tắt'
+              : prepReminderSuppressed
+                ? `Nhắc chuẩn bị: trước ${prepDaysBefore} ngày (không gửi)`
+                : `Nhắc chuẩn bị: trước ${prepDaysBefore} ngày`}
+          </AppText>
+        </View>
       </View>
 
       <Pressable
-        onPress={() => onConfirm(pickerState.selection)}
+        onPress={() =>
+          onConfirm({
+            daysBeforeAlert,
+            prepDaysBefore,
+            selection: pickerState.selection,
+          })
+        }
         style={styles.saveButton}
         testID="save-reminder-button"
       >
@@ -173,6 +254,12 @@ const styles = StyleSheet.create({
   previewCard: {
     borderRadius: 20,
     backgroundColor: colors.surfaceVariant,
+    padding: spacing.lg,
+    gap: spacing.xs,
+  },
+  timingSummaryCard: {
+    borderRadius: 20,
+    backgroundColor: colors.surfaceDim,
     padding: spacing.lg,
     gap: spacing.xs,
   },
