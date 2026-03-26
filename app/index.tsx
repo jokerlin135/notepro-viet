@@ -1,32 +1,42 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { AppScreen } from '../src/components/ui/AppScreen';
+import { AppText } from '../src/components/ui/AppText';
+import { colors, spacing } from '../src/constants';
 
 export default function HomeScreen() {
   return (
-    <View style={styles.screen}>
+    <AppScreen style={styles.screen}>
       <View style={styles.card}>
-        <Text style={styles.kicker}>Phase 1 foundation shell</Text>
-        <Text style={styles.title}>NotePro</Text>
-        <Text style={styles.body}>Ghi chu am lich dang duoc dung nen tang.</Text>
+        <AppText color={colors.brandOrange} style={styles.kicker} variant="helperText">
+          Ghi chú giỗ
+        </AppText>
+        <AppText style={styles.title} variant="appBarTitle">
+          NotePro
+        </AppText>
+        <AppText variant="noteBody">
+          Tưởng nhớ ông bà với ghi chú rõ ràng, dễ đọc và nhắc âm lịch đúng trọng tâm.
+        </AppText>
+        <AppText color={colors.textSecondary} variant="helperText">
+          Nhắc âm lịch, lưu nháp tự động và cấu trúc dữ liệu sẽ được hoàn thiện ở các plan tiếp theo.
+        </AppText>
       </View>
-    </View>
+    </AppScreen>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    backgroundColor: '#FFF8F2',
   },
   card: {
     width: '100%',
     maxWidth: 360,
-    padding: 24,
+    alignSelf: 'center',
+    padding: spacing.xxl,
     borderRadius: 20,
-    backgroundColor: '#FFFFFF',
-    gap: 8,
+    backgroundColor: colors.surface,
+    gap: spacing.lg,
     shadowColor: '#2F1A05',
     shadowOpacity: 0.08,
     shadowRadius: 18,
@@ -37,20 +47,11 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   kicker: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#E65100',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
   title: {
     fontSize: 32,
-    fontWeight: '700',
-    color: '#212121',
-  },
-  body: {
-    fontSize: 16,
-    lineHeight: 24,
-    color: '#5F5146',
+    lineHeight: 40,
   },
 });
