@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Phase 4 complete, ready for Phase 5 planning
-last_updated: "2026-03-26T17:52:31Z"
+stopped_at: Phase 5 context gathered, ready for planning
+last_updated: "2026-03-26T18:07:18Z"
 progress:
   total_phases: 7
   completed_phases: 4
@@ -19,16 +19,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Automatic yearly lunar-to-Gregorian reminder conversion — users must never miss a family death anniversary.
-**Current focus:** Phase 04 — Reminders & Notifications
+**Current focus:** Phase 05 — Home Screen Polish
 
 ## Current Phase
 
 | Field | Value |
 |-------|-------|
-| Phase | 4 |
-| Name | Reminders & Notifications |
-| Status | COMPLETE |
-| Goal | Local lunar reminder scheduling, permissions, and notification UX |
+| Phase | 5 |
+| Name | Home Screen Polish |
+| Status | READY FOR PLANNING |
+| Goal | Home sorting, lunar header, share card, and return-path polish |
 
 ## Phase History
 
@@ -56,6 +56,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 4 | Plan 02 complete | Reminder timing controls and summary semantics are in place |
 | 4 | Plan 03 complete | Permission UX, lifecycle re-schedule, and deep links are in place |
 | 4 | Phase complete | Ready to move into Phase 5 home screen polish |
+| 5 | Context gathered | Ready for Phase 5 planning |
 
 ## Decisions Log
 
@@ -79,9 +80,9 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 
 ## Session Continuity
 
-Last session: 2026-03-27 00:52 +07
-Stopped at: Phase 4 complete, ready for Phase 5 planning
-Resume file: .planning/phases/04-reminders-notifications/04-VALIDATION.md
+Last session: 2026-03-27 01:07 +07
+Stopped at: Phase 5 context gathered, ready for planning
+Resume file: .planning/phases/05-home-screen-polish/05-CONTEXT.md
 
 ---
-*Last updated: 2026-03-27 after Phase 4 execution*
+*Last updated: 2026-03-27 after Phase 5 context gathering*
