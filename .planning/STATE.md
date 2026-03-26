@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Phase 2 complete
+stopped_at: Phase 3 context gathered
 last_updated: "2026-03-26T15:23:08Z"
 progress:
   total_phases: 7
@@ -19,16 +19,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Automatic yearly lunar-to-Gregorian reminder conversion — users must never miss a family death anniversary.
-**Current focus:** Phase 02 — core-note-features
+**Current focus:** Phase 03 — lunar-calendar-engine
 
 ## Current Phase
 
 | Field | Value |
 |-------|-------|
-| Phase | 2 |
-| Name | Core Note Features |
-| Status | COMPLETE |
-| Goal | Note CRUD, editor flow, color picker, and 2-column home grid |
+| Phase | 3 |
+| Name | Lunar Calendar Engine |
+| Status | READY FOR PLANNING |
+| Goal | Accurate lunar↔solar conversion with date picker UI |
 
 ## Phase History
 
@@ -44,6 +44,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 2 | Plan 02 complete | Unified editor and note transforms are in place |
 | 2 | Plan 03 complete | Color picker, delete flow, and action tests are in place |
 | 2 | Phase complete | Ready to move into Phase 3 lunar calendar engine |
+| 3 | Context gathered | Ready for Phase 3 planning |
 
 ## Decisions Log
 
@@ -60,12 +61,14 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 2 | Plan Phase 2 as 3 plans across 2 waves | — Locked |
 | 2 | Normalize blank checklist bodies on editor exit to preserve empty-draft deletion | — Locked |
 | 2 | Keep color/delete UI on lightweight modal surfaces without new dependencies | — Locked |
+| 3 | Use a dedicated reminder-date screen and keep scheduling out of Phase 3 | — Locked |
+| 3 | Lock conditional leap-month checkbox plus day-clamp fallback behavior | — Locked |
 
 ## Session Continuity
 
 Last session: 2026-03-26 22:23 +07
-Stopped at: Phase 2 complete
-Resume file: .planning/phases/02-core-note-features/02-03-SUMMARY.md
+Stopped at: Phase 3 context gathered
+Resume file: .planning/phases/03-lunar-calendar-engine/03-CONTEXT.md
 
 ---
-*Last updated: 2026-03-26 after Phase 2 execution*
+*Last updated: 2026-03-26 after Phase 3 context*
