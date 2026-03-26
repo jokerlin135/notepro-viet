@@ -1,9 +1,9 @@
 ---
 phase: 3
 slug: lunar-calendar-engine
-status: draft
+status: complete
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -38,16 +38,16 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 3-01-01 | 01 | 1 | LUNAR-01 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ❌ W0 | ⬜ pending |
-| 3-01-02 | 01 | 1 | LUNAR-02 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ❌ W0 | ⬜ pending |
-| 3-01-03 | 01 | 1 | LUNAR-07 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ❌ W0 | ⬜ pending |
-| 3-02-01 | 02 | 1 | LUNAR-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-02-02 | 02 | 1 | LUNAR-04 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-02-03 | 02 | 1 | LUNAR-05 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-02-04 | 02 | 1 | LUNAR-06 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-03-01 | 03 | 2 | LUNAR-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-03-02 | 03 | 2 | LUNAR-05 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ❌ W0 | ⬜ pending |
-| 3-03-03 | 03 | 2 | LUNAR-06 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ❌ W0 | ⬜ pending |
+| 3-01-01 | 01 | 1 | LUNAR-01 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ✅ | ✅ green |
+| 3-01-02 | 01 | 1 | LUNAR-02 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ✅ | ✅ green |
+| 3-01-03 | 01 | 1 | LUNAR-07 | unit | `npm run test:ci -- src/services/__tests__/lunarCalendar.test.ts` | ✅ | ✅ green |
+| 3-02-01 | 02 | 1 | LUNAR-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 3-02-02 | 02 | 1 | LUNAR-04 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 3-02-03 | 02 | 1 | LUNAR-05 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 3-02-04 | 02 | 1 | LUNAR-06 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 3-03-01 | 03 | 2 | LUNAR-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ✅ green |
+| 3-03-02 | 03 | 2 | LUNAR-05 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ✅ green |
+| 3-03-03 | 03 | 2 | LUNAR-06 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -55,9 +55,9 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `src/services/__tests__/lunarCalendar.test.ts` — fixture-backed lunar conversion and clamp verification
-- [ ] `src/components/reminder/__tests__/ReminderDateScreen.test.tsx` — picker constraints, leap checkbox, and live preview verification
-- [ ] `src/components/reminder/__tests__/ReminderRoute.test.tsx` — route integration and reminder persistence verification
+- [x] `src/services/__tests__/lunarCalendar.test.ts` — fixture-backed lunar conversion and clamp verification
+- [x] `src/components/reminder/__tests__/ReminderDateScreen.test.tsx` — picker constraints, leap checkbox, and live preview verification
+- [x] `src/components/reminder/__tests__/ReminderRoute.test.tsx` — route integration and reminder persistence verification
 
 ---
 
@@ -80,4 +80,4 @@ created: 2026-03-26
 - [x] Feedback latency < 20s
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete
