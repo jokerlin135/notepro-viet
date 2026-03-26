@@ -1,12 +1,22 @@
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { AppState } from 'react-native';
 import { useEffect } from 'react';
+
+import {
+  configureReminderNotificationHandler,
+  getNoteIdFromNotificationResponse,
+  rescheduleAllReminderNotifications,
+} from '../src/services/notifications/notificationService';
+import { useNoteStore } from '../src/store/noteStore';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const router = useRouter();
   const [loaded, error] = useFonts({
     'NotoSans-Bold': require('../assets/fonts/NotoSans-Bold.ttf'),
     'NotoSans-Medium': require('../assets/fonts/NotoSans-Medium.ttf'),
@@ -19,6 +29,47 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [error, loaded]);
+
+  useEffect(() => {
+    configureReminderNotificationHandler();
+
+    const handleResponse = (response: Notifications.NotificationResponse) => {
+      const noteId = getNoteIdFromNotificationResponse(response);
+
+      if (noteId == null) {
+        return;
+      }
+
+      router.push({
+        pathname: '/note/[id]',
+        params: { id: noteId },
+      });
+      Notifications.clearLastNotificationResponse();
+    };
+
+    const lastResponse = Notifications.getLastNotificationResponse();
+    if (lastResponse != null) {
+      handleResponse(lastResponse);
+    }
+
+    let lastAppState = AppState.currentState;
+    const appStateSubscription = AppState.addEventListener('change', (nextAppState) => {
+      const shouldReschedule = lastAppState !== 'active' && nextAppState === 'active';
+      lastAppState = nextAppState;
+
+      if (shouldReschedule) {
+        void rescheduleAllReminderNotifications(useNoteStore.getState().notes);
+      }
+    });
+    const responseSubscription = Notifications.addNotificationResponseReceivedListener(
+      handleResponse
+    );
+
+    return () => {
+      appStateSubscription.remove();
+      responseSubscription.remove();
+    };
+  }, [router]);
 
   if (error) {
     throw error;

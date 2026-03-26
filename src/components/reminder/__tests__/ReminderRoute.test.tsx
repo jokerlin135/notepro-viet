@@ -1,4 +1,5 @@
 import { act, fireEvent, render } from '@testing-library/react-native';
+import * as Notifications from 'expo-notifications';
 
 import NoteEditorRoute from '../../../../app/note/[id]';
 import ReminderDateRoute from '../../../../app/note/[id]/reminder';
@@ -32,6 +33,7 @@ describe('Reminder routes', () => {
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-03-26T08:00:00Z'));
     storage.clearAll();
+    jest.clearAllMocks();
     mockRouter.back.mockClear();
     mockRouter.push.mockClear();
     mockRouter.replace.mockClear();
@@ -74,12 +76,14 @@ describe('Reminder routes', () => {
     unmount();
   });
 
-  it('persists the selected lunar tuple and shows the editor summary', () => {
+  it('persists the selected lunar tuple and shows the editor summary', async () => {
     const { getByTestId, getByText, unmount } = render(<ReminderDateRoute />);
 
     fireEvent.press(getByTestId('lunar-month-option-2'));
     fireEvent.press(getByTestId('lunar-day-option-29'));
-    fireEvent.press(getByTestId('save-reminder-button'));
+    await act(async () => {
+      fireEvent.press(getByTestId('save-reminder-button'));
+    });
 
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
     expect(useNoteStore.getState().notes[0]).toMatchObject({
@@ -93,7 +97,9 @@ describe('Reminder routes', () => {
         lunarMonth: 2,
         repeat: 'yearly',
       },
+      prepDaysBefore: 3,
     });
+    expect(Notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(1);
 
     unmount();
 
@@ -101,5 +107,31 @@ describe('Reminder routes', () => {
 
     expect(editorView.getByText('Ngày 29 tháng Hai')).toBeTruthy();
     expect(editorView.getByText('Năm nay: 16/04/2026')).toBeTruthy();
+    expect(editorView.getByText('Nhắc chính: trước 3 ngày lúc 07:00')).toBeTruthy();
+  });
+
+  it('keeps reminder save successful and shows the editor banner when notification permission is denied', async () => {
+    (Notifications.getPermissionsAsync as jest.Mock).mockResolvedValue({
+      canAskAgain: true,
+      granted: false,
+    });
+    (Notifications.requestPermissionsAsync as jest.Mock).mockResolvedValue({
+      canAskAgain: false,
+      granted: false,
+    });
+
+    const reminderView = render(<ReminderDateRoute />);
+
+    await act(async () => {
+      fireEvent.press(reminderView.getByTestId('save-reminder-button'));
+    });
+
+    reminderView.unmount();
+
+    const editorView = render(<NoteEditorRoute />);
+
+    expect(useNoteStore.getState().notes[0]?.reminder).toBeDefined();
+    expect(await editorView.findByTestId('notification-permission-banner')).toBeTruthy();
+    expect(editorView.getByText('Bật ngay')).toBeTruthy();
   });
 });

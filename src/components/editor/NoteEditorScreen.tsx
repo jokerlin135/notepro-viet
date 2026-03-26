@@ -13,6 +13,7 @@ import {
 } from '../../services/noteTransforms';
 import { AppScreen } from '../ui/AppScreen';
 import { AppText } from '../ui/AppText';
+import { NotificationPermissionBanner } from './NotificationPermissionBanner';
 import { ChecklistNoteBody } from './ChecklistNoteBody';
 import { ReminderSummaryCard } from '../reminder/ReminderSummaryCard';
 import { TextNoteBody } from './TextNoteBody';
@@ -21,16 +22,20 @@ type NoteEditorScreenProps = {
   noteId: string;
   onBack: () => void;
   onOpenColorPicker: () => void;
+  onOpenNotificationSettings?: () => void;
   onOpenReminder: () => void;
   onRequestDelete: () => void;
+  showNotificationPermissionBanner?: boolean;
 };
 
 export function NoteEditorScreen({
   noteId,
   onBack,
   onOpenColorPicker,
+  onOpenNotificationSettings,
   onOpenReminder,
   onRequestDelete,
+  showNotificationPermissionBanner = false,
 }: NoteEditorScreenProps) {
   const note = useNoteStore((state) => state.notes.find((entry) => entry.id === noteId));
   const updateDraft = useNoteStore((state) => state.updateDraft);
@@ -149,7 +154,12 @@ export function NoteEditorScreen({
             />
           )}
 
-          {note.reminder != null ? <ReminderSummaryCard reminder={note.reminder} /> : null}
+          {note.reminder != null ? (
+            <ReminderSummaryCard prepDaysBefore={note.prepDaysBefore} reminder={note.reminder} />
+          ) : null}
+          {showNotificationPermissionBanner && onOpenNotificationSettings != null ? (
+            <NotificationPermissionBanner onPress={onOpenNotificationSettings} />
+          ) : null}
         </ScrollView>
 
         <View style={styles.actionRow}>

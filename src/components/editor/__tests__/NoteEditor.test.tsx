@@ -40,6 +40,7 @@ describe('NoteEditorScreen', () => {
         noteId={note.id}
         onBack={jest.fn()}
         onOpenColorPicker={jest.fn()}
+        onOpenNotificationSettings={jest.fn()}
         onOpenReminder={jest.fn()}
         onRequestDelete={jest.fn()}
       />
@@ -71,6 +72,7 @@ describe('NoteEditorScreen', () => {
         noteId={note.id}
         onBack={jest.fn()}
         onOpenColorPicker={jest.fn()}
+        onOpenNotificationSettings={jest.fn()}
         onOpenReminder={jest.fn()}
         onRequestDelete={jest.fn()}
       />
