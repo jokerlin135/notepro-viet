@@ -1,9 +1,9 @@
 ---
 phase: 4
 slug: reminders-notifications
-status: draft
+status: complete
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: 2026-03-27
 ---
 
@@ -38,15 +38,15 @@ created: 2026-03-27
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 4-01-01 | 01 | 1 | NOTIF-06 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ⬜ | ⬜ pending |
-| 4-01-02 | 01 | 1 | NOTIF-05 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ⬜ | ⬜ pending |
-| 4-01-03 | 01 | 1 | NOTIF-02, NOTIF-04, NOTIF-12 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ⬜ | ⬜ pending |
-| 4-02-01 | 02 | 1 | NOTIF-01 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ⬜ pending |
-| 4-02-02 | 02 | 1 | NOTIF-02, NOTIF-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ⬜ pending |
-| 4-02-03 | 02 | 1 | NOTIF-04, NOTIF-12 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ⬜ pending |
-| 4-03-01 | 03 | 2 | NOTIF-07, NOTIF-08, NOTIF-09 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ⬜ pending |
-| 4-03-02 | 03 | 2 | NOTIF-10, NOTIF-11 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ⬜ pending |
-| 4-03-03 | 03 | 2 | NOTIF-05 | integration | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx src/services/__tests__/notificationService.test.ts` | ⬜ | ⬜ pending |
+| 4-01-01 | 01 | 1 | NOTIF-06 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ✅ | ✅ green |
+| 4-01-02 | 01 | 1 | NOTIF-05 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ✅ | ✅ green |
+| 4-01-03 | 01 | 1 | NOTIF-02, NOTIF-04, NOTIF-12 | unit | `npm run test:ci -- src/services/__tests__/notificationService.test.ts` | ✅ | ✅ green |
+| 4-02-01 | 02 | 1 | NOTIF-01 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 4-02-02 | 02 | 1 | NOTIF-02, NOTIF-03 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 4-02-03 | 02 | 1 | NOTIF-04, NOTIF-12 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderDateScreen.test.tsx` | ✅ | ✅ green |
+| 4-03-01 | 03 | 2 | NOTIF-07, NOTIF-08, NOTIF-09 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ✅ green |
+| 4-03-02 | 03 | 2 | NOTIF-10, NOTIF-11 | component | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx` | ✅ | ✅ green |
+| 4-03-03 | 03 | 2 | NOTIF-05 | integration | `npm run test:ci -- src/components/reminder/__tests__/ReminderRoute.test.tsx src/services/__tests__/notificationService.test.ts` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -54,7 +54,7 @@ created: 2026-03-27
 
 ## Wave 0 Requirements
 
-- [ ] `src/services/__tests__/notificationService.test.ts` — schedule computation, deterministic IDs, suppression, and debounce verification
+- [x] `src/services/__tests__/notificationService.test.ts` — schedule computation, deterministic IDs, suppression, and debounce verification
 - [x] `src/components/reminder/__tests__/ReminderDateScreen.test.tsx` — existing reminder screen coverage extended for timing controls
 - [x] `src/components/reminder/__tests__/ReminderRoute.test.tsx` — existing route coverage extended for permission UX, save behavior, and deep-link state
 
@@ -80,4 +80,4 @@ created: 2026-03-27
 - [x] Feedback latency < 20s
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete
