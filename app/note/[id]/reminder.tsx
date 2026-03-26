@@ -21,6 +21,7 @@ import {
   updateNotificationRuntimeSettings,
 } from '../../../src/services/settingsStorage';
 import { useNoteStore } from '../../../src/store/noteStore';
+import { useUiFeedbackStore } from '../../../src/store/uiFeedbackStore';
 
 const DEFAULT_ALERT_HOUR = 7;
 
@@ -32,6 +33,9 @@ export default function ReminderDateRoute() {
     noteId == null ? undefined : state.notes.find((entry) => entry.id === noteId)
   );
   const updateDraft = useNoteStore((state) => state.updateDraft);
+  const publishReminderSavedFeedback = useUiFeedbackStore(
+    (state) => state.publishReminderSavedFeedback
+  );
   const [batterySheetVisible, setBatterySheetVisible] = useState(false);
   const [exactAlarmPromptVisible, setExactAlarmPromptVisible] = useState(false);
   const [pendingBatteryPrompt, setPendingBatteryPrompt] = useState(false);
@@ -104,6 +108,11 @@ export default function ReminderDateRoute() {
           };
 
           updateDraft(noteId, patch);
+          publishReminderSavedFeedback({
+            lunarDay: selection.lunarDay,
+            lunarMonth: selection.lunarMonth,
+            noteId,
+          });
 
           try {
             await syncReminderNotificationsForNote(

@@ -1,26 +1,55 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 
 import { HomeScreen } from '../src/components/home/HomeScreen';
 import { DeleteNoteDialog } from '../src/components/note/DeleteNoteDialog';
+import { buildHomeFeedProjection } from '../src/services/home/homeFeed';
 import { useNoteStore } from '../src/store/noteStore';
+import { useUiFeedbackStore } from '../src/store/uiFeedbackStore';
 
 export default function HomeRoute() {
   const router = useRouter();
   const [menuVisible, setMenuVisible] = useState(false);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [highlightedNoteId, setHighlightedNoteId] = useState<string | null>(null);
   const notes = useNoteStore((state) => state.notes);
   const createDraft = useNoteStore((state) => state.createDraft);
   const deleteNote = useNoteStore((state) => state.deleteNote);
+  const pendingHomeHighlightNoteId = useUiFeedbackStore((state) => state.pendingHomeHighlightNoteId);
+  const consumeHomeHighlight = useUiFeedbackStore((state) => state.consumeHomeHighlight);
 
-  const sortedNotes = [...notes].sort((left, right) => right.updatedAt - left.updatedAt);
-  const pendingDeleteNote = sortedNotes.find((note) => note.id === pendingDeleteId);
+  const homeFeed = buildHomeFeedProjection(notes);
+  const pendingDeleteNote = homeFeed.items.find((item) => item.note.id === pendingDeleteId)?.note;
+
+  useFocusEffect(
+    useCallback(() => {
+      if (pendingHomeHighlightNoteId == null) {
+        return undefined;
+      }
+
+      const nextHighlightId = consumeHomeHighlight();
+      if (nextHighlightId == null) {
+        return undefined;
+      }
+
+      setHighlightedNoteId(nextHighlightId);
+      const timeout = setTimeout(() => {
+        setHighlightedNoteId((current) => (current === nextHighlightId ? null : current));
+      }, 300);
+
+      return () => {
+        clearTimeout(timeout);
+      };
+    }, [consumeHomeHighlight, pendingHomeHighlightNoteId])
+  );
 
   return (
     <>
       <HomeScreen
+        header={homeFeed.header}
+        highlightedNoteId={highlightedNoteId}
         menuVisible={menuVisible}
-        notes={sortedNotes}
+        notes={homeFeed.items}
         onCreateNote={() => {
           setMenuVisible(false);
           const draft = createDraft();

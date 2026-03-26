@@ -9,6 +9,7 @@ import {
   applyReminderAutoColor,
   resetNoteColorAfterReminderRemoval,
 } from '../../../services/noteColor';
+import { buildHomeFeedProjection } from '../../../services/home/homeFeed';
 import { DeleteNoteDialog } from '../DeleteNoteDialog';
 
 function DeleteFlowHarness() {
@@ -22,12 +23,14 @@ function DeleteFlowHarness() {
   ]);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const pendingDeleteNote = notes.find((note) => note.id === pendingDeleteId);
+  const projection = buildHomeFeedProjection(notes);
 
   return (
     <>
       <HomeScreen
+        header={projection.header}
         menuVisible={false}
-        notes={notes}
+        notes={projection.items}
         onCreateNote={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={(id) => setPendingDeleteId(id)}

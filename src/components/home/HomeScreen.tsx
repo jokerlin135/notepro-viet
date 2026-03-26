@@ -1,15 +1,18 @@
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, spacing } from '../../constants';
-import type { Note } from '../../types/note';
+import type { HomeFeedHeader, HomeFeedItem } from '../../services/home/homeFeed';
 import { NoteCard } from '../note/NoteCard';
 import { AppScreen } from '../ui/AppScreen';
 import { AppText } from '../ui/AppText';
 import { EmptyNotesState } from './EmptyNotesState';
+import { LunarHeaderBar } from './LunarHeaderBar';
 
 type HomeScreenProps = {
+  header: HomeFeedHeader;
+  highlightedNoteId?: string | null;
   menuVisible: boolean;
-  notes: Note[];
+  notes: HomeFeedItem[];
   onCreateNote: () => void;
   onOpenNote: (id: string) => void;
   onRequestDelete: (id: string) => void;
@@ -17,6 +20,8 @@ type HomeScreenProps = {
 };
 
 export function HomeScreen({
+  header,
+  highlightedNoteId = null,
   menuVisible,
   notes,
   onCreateNote,
@@ -55,13 +60,16 @@ export function HomeScreen({
         <EmptyNotesState onCreateNote={onCreateNote} />
       ) : (
         <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          <LunarHeaderBar header={header} />
           <View style={styles.grid}>
-            {notes.map((note) => (
+            {notes.map((item) => (
               <NoteCard
-                key={note.id}
-                note={note}
-                onLongPress={() => onRequestDelete(note.id)}
-                onPress={() => onOpenNote(note.id)}
+                countdownLabel={item.countdownLabel}
+                highlighted={item.note.id === highlightedNoteId}
+                key={item.note.id}
+                note={item.note}
+                onLongPress={() => onRequestDelete(item.note.id)}
+                onPress={() => onOpenNote(item.note.id)}
               />
             ))}
           </View>
@@ -149,6 +157,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingTop: spacing.xl,
     paddingBottom: spacing.hero,
+    gap: spacing.lg,
   },
   grid: {
     flexDirection: 'row',

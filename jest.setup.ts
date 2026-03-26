@@ -91,6 +91,27 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 
+jest.mock('react-native-view-shot', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+
+  const MockViewShot = React.forwardRef((props: Record<string, unknown>, ref: unknown) => {
+    React.useImperativeHandle(ref, () => ({
+      capture: async () => 'file:///mock-share-card.png',
+    }));
+
+    return React.createElement(View, props, props.children);
+  });
+
+  return {
+    __esModule: true,
+    captureRef: jest.fn(async () => 'file:///mock-share-card.png'),
+    captureScreen: jest.fn(async () => 'file:///mock-screen.png'),
+    default: MockViewShot,
+    releaseCapture: jest.fn(),
+  };
+});
+
 jest.mock('expo-notifications', () => ({
   __esModule: true,
   AndroidImportance: {

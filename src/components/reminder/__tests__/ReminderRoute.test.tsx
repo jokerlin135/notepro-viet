@@ -5,6 +5,7 @@ import NoteEditorRoute from '../../../../app/note/[id]';
 import ReminderDateRoute from '../../../../app/note/[id]/reminder';
 import { storage } from '../../../services/storage/mmkv';
 import { useNoteStore } from '../../../store/noteStore';
+import { useUiFeedbackStore } from '../../../store/uiFeedbackStore';
 import { createEmptyDraftNote } from '../../../types/note';
 
 const mockRouter = {
@@ -16,6 +17,10 @@ const mockRouter = {
 const mockUseLocalSearchParams = jest.fn(() => ({ id: 'reminder-note-1' }));
 
 jest.mock('expo-router', () => ({
+  useFocusEffect: (effect: () => void | (() => void)) => {
+    const React = require('react');
+    React.useEffect(() => effect(), [effect]);
+  },
   useLocalSearchParams: () => mockUseLocalSearchParams(),
   useRouter: () => mockRouter,
 }));
@@ -49,6 +54,10 @@ describe('Reminder routes', () => {
           },
         ],
       });
+      useUiFeedbackStore.setState({
+        pendingHomeHighlightNoteId: null,
+        pendingReminderSnackbar: null,
+      });
     });
   });
 
@@ -60,6 +69,10 @@ describe('Reminder routes', () => {
     storage.clearAll();
     act(() => {
       useNoteStore.setState({ notes: [] });
+      useUiFeedbackStore.setState({
+        pendingHomeHighlightNoteId: null,
+        pendingReminderSnackbar: null,
+      });
     });
   });
 
@@ -104,10 +117,20 @@ describe('Reminder routes', () => {
     unmount();
 
     const editorView = render(<NoteEditorRoute />);
+    await act(async () => {});
 
     expect(editorView.getByText('Ngày 29 tháng Hai')).toBeTruthy();
     expect(editorView.getByText('Năm nay: 16/04/2026')).toBeTruthy();
     expect(editorView.getByText('Nhắc chính: trước 3 ngày lúc 07:00')).toBeTruthy();
+    expect(editorView.getByText('✓ Nhắc nhở đã đặt — 29/02 Âm mỗi năm')).toBeTruthy();
+    expect(useUiFeedbackStore.getState().pendingHomeHighlightNoteId).toBe('reminder-note-1');
+    expect(useUiFeedbackStore.getState().pendingReminderSnackbar).toBeNull();
+
+    act(() => {
+      jest.advanceTimersByTime(2500);
+    });
+
+    expect(editorView.queryByText('✓ Nhắc nhở đã đặt — 29/02 Âm mỗi năm')).toBeNull();
   });
 
   it('keeps reminder save successful and shows the editor banner when notification permission is denied', async () => {
@@ -129,9 +152,11 @@ describe('Reminder routes', () => {
     reminderView.unmount();
 
     const editorView = render(<NoteEditorRoute />);
+    await act(async () => {});
 
     expect(useNoteStore.getState().notes[0]?.reminder).toBeDefined();
     expect(await editorView.findByTestId('notification-permission-banner')).toBeTruthy();
     expect(editorView.getByText('Bật ngay')).toBeTruthy();
+    expect(editorView.getByText('✓ Nhắc nhở đã đặt — 08/02 Âm mỗi năm')).toBeTruthy();
   });
 });

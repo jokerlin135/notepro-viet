@@ -95,4 +95,66 @@ describe('NoteEditorScreen', () => {
     expect(updatedNote?.type).toBe('text');
     expect(updatedNote?.body).toBe('Mua nhang\nNấu chè');
   });
+
+  it('only shows the share action for reminder-enabled notes', () => {
+    const onShareReminder = jest.fn();
+    const plainNote = {
+      ...createEmptyDraftNote('note-editor-3', 1),
+      title: 'Ghi chú thường',
+    };
+
+    act(() => {
+      useNoteStore.setState({ notes: [plainNote] });
+    });
+
+    const plainView = render(
+      <NoteEditorScreen
+        noteId={plainNote.id}
+        onBack={jest.fn()}
+        onOpenColorPicker={jest.fn()}
+        onOpenNotificationSettings={jest.fn()}
+        onOpenReminder={jest.fn()}
+        onRequestDelete={jest.fn()}
+        onShareReminder={onShareReminder}
+      />
+    );
+
+    expect(plainView.queryByTestId('share-note-button')).toBeNull();
+
+    plainView.unmount();
+
+    const reminderNote = {
+      ...plainNote,
+      id: 'note-editor-4',
+      reminder: {
+        alertHour: 7,
+        daysBeforeAlert: 3 as const,
+        isLeapMonth: false,
+        lunarDay: 29,
+        lunarMonth: 2,
+        repeat: 'yearly' as const,
+      },
+    };
+
+    act(() => {
+      useNoteStore.setState({ notes: [reminderNote] });
+    });
+
+    const reminderView = render(
+      <NoteEditorScreen
+        noteId={reminderNote.id}
+        onBack={jest.fn()}
+        onOpenColorPicker={jest.fn()}
+        onOpenNotificationSettings={jest.fn()}
+        onOpenReminder={jest.fn()}
+        onRequestDelete={jest.fn()}
+        onShareReminder={onShareReminder}
+      />
+    );
+
+    fireEvent.press(reminderView.getByTestId('share-note-button'));
+
+    expect(reminderView.getByText('Chia sẻ')).toBeTruthy();
+    expect(onShareReminder).toHaveBeenCalledTimes(1);
+  });
 });

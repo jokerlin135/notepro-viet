@@ -13,6 +13,7 @@ import {
 } from '../../services/noteTransforms';
 import { AppScreen } from '../ui/AppScreen';
 import { AppText } from '../ui/AppText';
+import { Snackbar } from '../ui/Snackbar';
 import { NotificationPermissionBanner } from './NotificationPermissionBanner';
 import { ChecklistNoteBody } from './ChecklistNoteBody';
 import { ReminderSummaryCard } from '../reminder/ReminderSummaryCard';
@@ -25,7 +26,10 @@ type NoteEditorScreenProps = {
   onOpenNotificationSettings?: () => void;
   onOpenReminder: () => void;
   onRequestDelete: () => void;
+  onShareReminder?: () => void;
+  shareBusy?: boolean;
   showNotificationPermissionBanner?: boolean;
+  snackbarMessage?: string | null;
 };
 
 export function NoteEditorScreen({
@@ -35,7 +39,10 @@ export function NoteEditorScreen({
   onOpenNotificationSettings,
   onOpenReminder,
   onRequestDelete,
+  onShareReminder,
+  shareBusy = false,
   showNotificationPermissionBanner = false,
+  snackbarMessage = null,
 }: NoteEditorScreenProps) {
   const note = useNoteStore((state) => state.notes.find((entry) => entry.id === noteId));
   const updateDraft = useNoteStore((state) => state.updateDraft);
@@ -171,6 +178,18 @@ export function NoteEditorScreen({
               {note.reminder != null ? 'Sửa ngày giỗ' : 'Ngày giỗ'}
             </AppText>
           </Pressable>
+          {note.reminder != null && onShareReminder != null ? (
+            <Pressable
+              disabled={shareBusy}
+              onPress={onShareReminder}
+              style={styles.actionButton}
+              testID="share-note-button"
+            >
+              <AppText color={colors.brandRedDark} variant="helperText">
+                {shareBusy ? 'Đang chia' : 'Chia sẻ'}
+              </AppText>
+            </Pressable>
+          ) : null}
           <Pressable onPress={onOpenColorPicker} style={styles.actionButton} testID="open-color-picker-button">
             <View style={[styles.colorSwatch, { backgroundColor: note.color }]} />
             <AppText variant="helperText">Màu</AppText>
@@ -182,6 +201,7 @@ export function NoteEditorScreen({
           </Pressable>
         </View>
       </KeyboardAvoidingView>
+      <Snackbar message={snackbarMessage} />
     </AppScreen>
   );
 }
