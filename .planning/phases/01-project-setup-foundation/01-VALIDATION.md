@@ -1,9 +1,9 @@
 ---
 phase: 1
 slug: project-setup-foundation
-status: draft
-nyquist_compliant: false
-wave_0_complete: false
+status: complete
+nyquist_compliant: true
+wave_0_complete: true
 created: 2026-03-26
 ---
 
@@ -19,8 +19,8 @@ created: 2026-03-26
 |----------|-------|
 | **Framework** | jest-expo + Jest |
 | **Config file** | `package.json` (`jest.preset = "jest-expo"`) |
-| **Quick run command** | `npm run test -- --runInBand src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` |
-| **Full suite command** | `npm run test -- --runInBand` |
+| **Quick run command** | `npm run test:ci -- src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` |
+| **Full suite command** | `npm run test:ci` |
 | **Estimated runtime** | ~20 seconds once Phase 1 tests exist |
 
 ---
@@ -28,7 +28,7 @@ created: 2026-03-26
 ## Sampling Rate
 
 - **After every task commit:** Run the quick Jest command scoped to the touched area.
-- **After every plan wave:** Run `npm run test -- --runInBand`
+- **After every plan wave:** Run `npm run test:ci`
 - **Before `$gsd-verify-work`:** Full suite must be green.
 - **Max feedback latency:** 20 seconds
 
@@ -38,16 +38,16 @@ created: 2026-03-26
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 1-01-01 | 01 | 1 | UI-01 | config/smoke | `npm run test -- --runInBand __tests__/app-shell-test.tsx` | ❌ W0 | ⬜ pending |
-| 1-01-02 | 01 | 1 | UI-03 | config/smoke | `npm run test -- --runInBand __tests__/app-shell-test.tsx` | ❌ W0 | ⬜ pending |
-| 1-01-03 | 01 | 1 | UI-05 | spike/assertion | `npm run test -- --runInBand __tests__/app-shell-test.tsx` | ❌ W0 | ⬜ pending |
-| 1-02-01 | 02 | 2 | UI-01 | component/unit | `npm run test -- --runInBand src/constants/__tests__/designTokens.test.ts` | ❌ W0 | ⬜ pending |
-| 1-02-02 | 02 | 2 | UI-02 | component/unit | `npm run test -- --runInBand src/constants/__tests__/designTokens.test.ts` | ❌ W0 | ⬜ pending |
-| 1-02-03 | 02 | 2 | UI-03 | component/smoke | `npm run test -- --runInBand __tests__/app-shell-test.tsx` | ❌ W0 | ⬜ pending |
-| 1-02-04 | 02 | 2 | UI-04 | component/unit | `npm run test -- --runInBand src/constants/__tests__/designTokens.test.ts` | ❌ W0 | ⬜ pending |
-| 1-02-05 | 02 | 2 | UI-05 | component/smoke | `npm run test -- --runInBand __tests__/app-shell-test.tsx` | ❌ W0 | ⬜ pending |
-| 1-03-01 | 03 | 2 | NOTE-05 | unit | `npm run test -- --runInBand src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` | ❌ W0 | ⬜ pending |
-| 1-03-02 | 03 | 2 | NOTE-06 | unit | `npm run test -- --runInBand src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` | ❌ W0 | ⬜ pending |
+| 1-01-01 | 01 | 1 | UI-01 | config/smoke | `npm run test:ci -- __tests__/app-shell-test.tsx` | ✅ | ✅ green |
+| 1-01-02 | 01 | 1 | UI-03 | config/smoke | `npm run test:ci -- __tests__/app-shell-test.tsx` | ✅ | ✅ green |
+| 1-01-03 | 01 | 1 | UI-05 | spike/assertion | `npm run test:ci -- __tests__/app-shell-test.tsx` | ✅ | ✅ green |
+| 1-02-01 | 02 | 2 | UI-01 | component/unit | `npm run test:ci -- src/constants/__tests__/designTokens.test.ts` | ✅ | ✅ green |
+| 1-02-02 | 02 | 2 | UI-02 | component/unit | `npm run test:ci -- src/constants/__tests__/designTokens.test.ts` | ✅ | ✅ green |
+| 1-02-03 | 02 | 2 | UI-03 | component/smoke | `npm run test:ci -- __tests__/app-shell-test.tsx` | ✅ | ✅ green |
+| 1-02-04 | 02 | 2 | UI-04 | component/unit | `npm run test:ci -- src/constants/__tests__/designTokens.test.ts` | ✅ | ✅ green |
+| 1-02-05 | 02 | 2 | UI-05 | component/smoke | `npm run test:ci -- __tests__/app-shell-test.tsx` | ✅ | ✅ green |
+| 1-03-01 | 03 | 2 | NOTE-05 | unit | `npm run test:ci -- src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` | ✅ | ✅ green |
+| 1-03-02 | 03 | 2 | NOTE-06 | unit | `npm run test:ci -- src/store/__tests__/noteStore.test.ts src/services/__tests__/noteStorage.test.ts` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -55,12 +55,12 @@ created: 2026-03-26
 
 ## Wave 0 Requirements
 
-- [ ] `package.json` — add `test` script and `jest` preset configuration for `jest-expo`
-- [ ] `__tests__/app-shell-test.tsx` — smoke test for app shell/font bootstrap
-- [ ] `src/constants/__tests__/designTokens.test.ts` — token exports verification
-- [ ] `src/store/__tests__/noteStore.test.ts` — draft lifecycle and schemaVersion behavior
-- [ ] `src/services/__tests__/noteStorage.test.ts` — MMKV adapter read/write verification
-- [ ] `.planning/phases/01-project-setup-foundation/01-SPIKE-NOTES.md` — documented spike findings and verdict slots
+- [x] `package.json` — add `test` script and `jest` preset configuration for `jest-expo`
+- [x] `__tests__/app-shell-test.tsx` — smoke test for app shell/font bootstrap
+- [x] `src/constants/__tests__/designTokens.test.ts` — token exports verification
+- [x] `src/store/__tests__/noteStore.test.ts` — draft lifecycle and schemaVersion behavior
+- [x] `src/services/__tests__/noteStorage.test.ts` — MMKV adapter read/write verification
+- [x] `.planning/phases/01-project-setup-foundation/01-SPIKE-NOTES.md` — documented spike findings and verdict slots
 
 ---
 
@@ -78,11 +78,11 @@ created: 2026-03-26
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all missing references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 20s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all missing references
+- [x] No watch-mode flags
+- [x] Feedback latency < 20s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete
