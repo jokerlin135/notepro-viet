@@ -1,17 +1,24 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { NoteEditorScreen } from '../../src/components/editor/NoteEditorScreen';
+import { ColorPickerSheet } from '../../src/components/note/ColorPickerSheet';
+import { DeleteNoteDialog } from '../../src/components/note/DeleteNoteDialog';
+import { applyManualNoteColor } from '../../src/services/noteColor';
 import { checklistItemsToText, parseChecklistItems } from '../../src/services/noteTransforms';
 import { useNoteStore } from '../../src/store/noteStore';
 
 export default function NoteEditorRoute() {
   const { id } = useLocalSearchParams<{ id?: string | string[] }>();
   const router = useRouter();
+  const [colorPickerVisible, setColorPickerVisible] = useState(false);
+  const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
   const noteId = Array.isArray(id) ? id[0] : id;
   const note = useNoteStore((state) =>
     noteId == null ? undefined : state.notes.find((entry) => entry.id === noteId)
   );
+  const updateDraft = useNoteStore((state) => state.updateDraft);
+  const deleteNote = useNoteStore((state) => state.deleteNote);
 
   useEffect(() => {
     if (noteId == null || note == null) {
@@ -46,11 +53,32 @@ export default function NoteEditorRoute() {
   }
 
   return (
-    <NoteEditorScreen
-      noteId={noteId}
-      onBack={() => router.back()}
-      onOpenColorPicker={() => undefined}
-      onRequestDelete={() => undefined}
-    />
+    <>
+      <NoteEditorScreen
+        noteId={noteId}
+        onBack={() => router.back()}
+        onOpenColorPicker={() => setColorPickerVisible(true)}
+        onRequestDelete={() => setDeleteDialogVisible(true)}
+      />
+      <ColorPickerSheet
+        onClose={() => setColorPickerVisible(false)}
+        onSelectColor={(color) => {
+          updateDraft(noteId, applyManualNoteColor(color));
+          setColorPickerVisible(false);
+        }}
+        selectedColor={note.color}
+        visible={colorPickerVisible}
+      />
+      <DeleteNoteDialog
+        noteTitle={note.title}
+        onCancel={() => setDeleteDialogVisible(false)}
+        onConfirm={() => {
+          deleteNote(noteId);
+          setDeleteDialogVisible(false);
+          router.replace('/');
+        }}
+        visible={deleteDialogVisible}
+      />
+    </>
   );
 }
