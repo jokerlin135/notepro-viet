@@ -1,9 +1,9 @@
 ---
 phase: 6
 slug: data-safety
-status: draft
+status: complete
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: 2026-03-27
 ---
 
@@ -21,7 +21,7 @@ created: 2026-03-27
 | **Config file** | `package.json` (`jest.preset = "jest-expo"`) |
 | **Quick run command** | `npm run test:ci -- src/services/__tests__/backupService.test.ts src/components/settings/__tests__/SettingsScreen.test.tsx src/components/settings/__tests__/SettingsRoute.test.tsx` |
 | **Full suite command** | `npm run test:ci` |
-| **Estimated runtime** | ~25 seconds |
+| **Estimated runtime** | ~2 seconds |
 
 ---
 
@@ -30,7 +30,7 @@ created: 2026-03-27
 - **After every task commit:** Run `npm run test:ci -- src/services/__tests__/backupService.test.ts src/components/settings/__tests__/SettingsScreen.test.tsx src/components/settings/__tests__/SettingsRoute.test.tsx`
 - **After every plan wave:** Run `npm run test:ci`
 - **Before `$gsd-verify-work`:** Full suite must be green
-- **Max feedback latency:** 25 seconds
+- **Max feedback latency:** 2 seconds
 
 ---
 
@@ -38,15 +38,15 @@ created: 2026-03-27
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| 6-01-01 | 01 | 1 | SETTINGS-01 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx` | ⬜ | ⬜ pending |
-| 6-01-02 | 01 | 1 | SETTINGS-02 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx` | ⬜ | ⬜ pending |
-| 6-01-03 | 01 | 1 | SETTINGS-02 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx` | ⬜ | ⬜ pending |
-| 6-02-01 | 02 | 1 | BACKUP-03, BACKUP-04 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ⬜ | ⬜ pending |
-| 6-02-02 | 02 | 1 | BACKUP-05 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ⬜ | ⬜ pending |
-| 6-02-03 | 02 | 1 | BACKUP-06 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ⬜ | ⬜ pending |
-| 6-03-01 | 03 | 2 | BACKUP-01, BACKUP-02 | integration | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx src/services/__tests__/backupService.test.ts` | ⬜ | ⬜ pending |
-| 6-03-02 | 03 | 2 | BACKUP-07 | integration | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx src/services/__tests__/backupService.test.ts` | ⬜ | ⬜ pending |
-| 6-03-03 | 03 | 2 | BACKUP-08 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx src/components/settings/__tests__/SettingsRoute.test.tsx` | ⬜ | ⬜ pending |
+| 6-01-01 | 01 | 1 | SETTINGS-01 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx` | ✅ | ✅ green |
+| 6-01-02 | 01 | 1 | SETTINGS-02 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx` | ✅ | ✅ green |
+| 6-01-03 | 01 | 1 | SETTINGS-02 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx` | ✅ | ✅ green |
+| 6-02-01 | 02 | 1 | BACKUP-03, BACKUP-04 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ✅ | ✅ green |
+| 6-02-02 | 02 | 1 | BACKUP-05 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ✅ | ✅ green |
+| 6-02-03 | 02 | 1 | BACKUP-06 | unit | `npm run test:ci -- src/services/__tests__/backupService.test.ts` | ✅ | ✅ green |
+| 6-03-01 | 03 | 2 | BACKUP-01, BACKUP-02 | integration | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx src/services/__tests__/backupService.test.ts` | ✅ | ✅ green |
+| 6-03-02 | 03 | 2 | BACKUP-07 | integration | `npm run test:ci -- src/components/settings/__tests__/SettingsRoute.test.tsx src/services/__tests__/backupService.test.ts` | ✅ | ✅ green |
+| 6-03-03 | 03 | 2 | BACKUP-08 | component | `npm run test:ci -- src/components/settings/__tests__/SettingsScreen.test.tsx src/components/settings/__tests__/SettingsRoute.test.tsx` | ✅ | ✅ green |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -54,9 +54,9 @@ created: 2026-03-27
 
 ## Wave 0 Requirements
 
-- [ ] `src/services/__tests__/backupService.test.ts` — backup payload, schema validation, conflict metadata, Drive adapter, and retry semantics
-- [ ] `src/components/settings/__tests__/SettingsScreen.test.tsx` — settings content, prep defaults, progress states, and conflict UI
-- [ ] `src/components/settings/__tests__/SettingsRoute.test.tsx` — overflow navigation and route/service integration seams
+- [x] `src/services/__tests__/backupService.test.ts` — backup payload, schema validation, conflict metadata, Drive adapter, and retry semantics
+- [x] `src/components/settings/__tests__/SettingsScreen.test.tsx` — settings content, prep defaults, progress states, and conflict UI
+- [x] `src/components/settings/__tests__/SettingsRoute.test.tsx` — overflow navigation and route/service integration seams
 
 ---
 
@@ -77,7 +77,7 @@ created: 2026-03-27
 - [x] Sampling continuity: no 3 consecutive tasks without automated verify
 - [x] Wave 0 covers all missing references
 - [x] No watch-mode flags
-- [x] Feedback latency < 25s
+- [x] Feedback latency < 5s
 - [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** complete
