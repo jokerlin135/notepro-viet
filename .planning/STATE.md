@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-stopped_at: Phase 5 complete, ready for Phase 6 planning
+stopped_at: Phase 6 context gathered, ready for planning
 last_updated: "2026-03-26T18:39:41Z"
 progress:
   total_phases: 7
@@ -19,16 +19,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Automatic yearly lunar-to-Gregorian reminder conversion — users must never miss a family death anniversary.
-**Current focus:** Phase 05 — Home Screen Polish
+**Current focus:** Phase 06 — Data Safety
 
 ## Current Phase
 
 | Field | Value |
 |-------|-------|
-| Phase | 5 |
-| Name | Home Screen Polish |
-| Status | COMPLETE |
-| Goal | Home sorting, lunar header, share card, and return-path polish |
+| Phase | 6 |
+| Name | Data Safety |
+| Status | READY FOR PLANNING |
+| Goal | Google Drive backup/restore, local fallback, and settings screen |
 
 ## Phase History
 
@@ -62,6 +62,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 5 | Plan 02 complete | Share-card capture, fallback share, and editor share action are in place |
 | 5 | Plan 03 complete | Snackbar feedback and one-shot home highlight plumbing are in place |
 | 5 | Phase complete | Ready to move into Phase 6 data safety |
+| 6 | Context gathered | Ready for Phase 6 planning |
 
 ## Decisions Log
 
@@ -87,8 +88,8 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 ## Session Continuity
 
 Last session: 2026-03-27 01:39 +07
-Stopped at: Phase 5 complete, ready for Phase 6 planning
-Resume file: .planning/phases/05-home-screen-polish/05-VALIDATION.md
+Stopped at: Phase 6 context gathered, ready for planning
+Resume file: .planning/phases/06-data-safety/06-CONTEXT.md
 
 ---
-*Last updated: 2026-03-27 after Phase 5 execution*
+*Last updated: 2026-03-27 after Phase 6 context gathering*
