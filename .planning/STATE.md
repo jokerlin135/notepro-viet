@@ -95,6 +95,8 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 6 | Use one shared backup contract for Drive and local JSON restore paths | — Locked |
 | 6 | Store a single pending Drive backup retry in runtime metadata and flush it on foreground | — Locked |
 | 6 | Keep settings as the single backup/status UX surface | — Locked |
+| 7 | Keep Phase 7 bounded to blocker fixes, widget spike, and ship prep only | — Locked |
+| 7 | Plan Phase 7 as 3 plans across 2 waves | — Locked |
 
 ## Session Continuity
 
@@ -103,4 +105,4 @@ Stopped at: Phase 7 planned, ready to execute
 Resume file: .planning/phases/07-testing-ship/07-01-PLAN.md
 
 ---
-*Last updated: 2026-03-27 after Phase 6 execution*
+*Last updated: 2026-03-27 after Phase 7 planning*
