@@ -5,7 +5,7 @@
 - Automated regression baseline: PASS
 - Static verification: PASS
 - Expo config resolution: PASS
-- Device-only Android UAT: BLOCKED in current headless environment
+- Device-only Android UAT: BLOCKED while the Samsung A53 wireless-debug session is unreachable
 - Widget scope: DEFERRED to v2
 - Ship readiness: CONDITIONAL
 
@@ -15,6 +15,7 @@
 - [x] `npm run test:ci`
 - [x] `npx tsc --noEmit`
 - [x] `npx expo config --type public`
+- [x] Local debug APK built at `android/app/build/outputs/apk/debug/app-debug.apk`
 - [x] `07-UAT.md` exists as the single Phase 7 manual validation surface
 - [x] `07-WIDGET-SPIKE.md` records an explicit accept/defer decision
 
@@ -31,8 +32,9 @@
 
 ## Release blockers
 
-- [ ] Set the final Android application identifier in Expo config
-- [ ] Add release build pipeline config (`eas.json` or equivalent)
+- [x] Set the final Android application identifier in Expo config
+- [x] Add release build pipeline config (`eas.json` or equivalent)
+- [ ] Restore a working Android device session (USB, emulator, or refreshed wireless debugging on the A53)
 - [ ] Provision Google Drive OAuth client IDs for the final Android package and SHA-1
 - [ ] Record physical-device results back into `07-UAT.md`
 
@@ -57,4 +59,4 @@
 ## Owner and outcome
 
 - Current owner: repository + release operator
-- Current decision: Phase 7 is complete as an execution phase, but v1 ship is still gated on manual Android evidence and release configuration outside the current headless environment
+- Current decision: Phase 7 is complete as an execution phase, but v1 ship is still gated on manual Android evidence plus external Google Drive OAuth setup
