@@ -6,12 +6,16 @@ source:
   - .planning/phases/07-testing-ship/07-02-SUMMARY.md
   - .planning/phases/07-testing-ship/07-03-SUMMARY.md
 started: 2026-03-27T05:36:13Z
-updated: 2026-03-27T08:55:14Z
+updated: 2026-03-27T11:28:00Z
 ---
 
 ## Current Test
 
-[testing paused - 6 items outstanding]
+number: 1
+name: Android reminder permission and notification delivery
+expected: |
+  Saving a lunar reminder on Android should surface permission or exact-alarm recovery when needed, deliver a real notification, and tapping that notification should open the correct note.
+awaiting: follow-up on blocked Android notification delivery path
 
 ## Tests
 
@@ -39,15 +43,17 @@ reason: "The live A53 session is available again, but Google Drive OAuth client 
 
 ### 5. Local JSON export and import on Android
 expected: Exporting a local JSON backup should open Android-native save/share surfaces, and importing that file should restore notes through the overwrite flow successfully.
-result: [pending]
+result: pass
 
 ### 6. Offline backup queue and foreground retry
 expected: Starting a backup while offline should queue a retry, and bringing the app back to foreground after connectivity returns should flush that pending backup successfully.
-result: [pending]
+result: blocked
+blocked_by: third-party
+reason: "The live A53 session could verify the Settings backup entrypoints, but this path still stops at the Google Drive configuration gate because release OAuth client IDs are unset for the final Android package/SHA-1. A private-DNS connectivity disruption attempt also failed to drive the app into a reliable offline queue state before that config gate, so the retry path remains blocked by external Drive setup."
 
 ### 7. Share card fidelity and transient UI stacking
 expected: Generating a share card should produce a crisp landscape image, the Android share sheet should receive the expected payload, and reminder snackbar plus status banners should remain readable together.
-result: [pending]
+result: pass
 
 ### 8. Widget decision is explicit and non-blocking for v1
 expected: Phase 7 should end with a written widget accept/defer decision tied to actual repo and release constraints, not with an implied future task.
@@ -60,11 +66,11 @@ result: pass
 ## Summary
 
 total: 9
-passed: 3
+passed: 5
 issues: 0
-pending: 3
+pending: 0
 skipped: 0
-blocked: 3
+blocked: 4
 
 ## Gaps
 

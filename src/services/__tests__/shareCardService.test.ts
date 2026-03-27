@@ -1,4 +1,5 @@
 import { Share } from 'react-native';
+import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 
 import { buildShareCardPayload, shareReminderCardAsync } from '../share/shareCardService';
@@ -66,12 +67,15 @@ describe('shareCardService', () => {
         width: 1080,
       })
     );
-    expect(shareSpy).toHaveBeenCalledWith(
+    expect(Sharing.isAvailableAsync).toHaveBeenCalledTimes(1);
+    expect(Sharing.shareAsync).toHaveBeenCalledWith(
+      'file:///mock-share-card.png',
       expect.objectContaining({
-        message: expect.stringContaining('Nhắc qua app NotePro'),
-        url: 'file:///mock-share-card.png',
+        dialogTitle: 'Giỗ bà nội',
+        mimeType: 'image/png',
       })
     );
+    expect(shareSpy).not.toHaveBeenCalled();
   });
 
   it('falls back to text share when capture fails', async () => {
@@ -89,6 +93,23 @@ describe('shareCardService', () => {
     expect(shareSpy).toHaveBeenCalledWith({
       message: 'Giỗ ông nội\nNgày 10/01 Âm (15/02/2027 Dương)\nNhắc qua app NotePro',
       title: 'Giỗ ông nội',
+    });
+  });
+
+  it('falls back to text share when native file sharing is unavailable', async () => {
+    (Sharing.isAvailableAsync as jest.Mock).mockResolvedValueOnce(false);
+
+    const result = await shareReminderCardAsync({
+      captureTarget: { current: {} },
+      note: createReminderNote(),
+      now,
+    });
+
+    expect(result).toBe('text');
+    expect(Sharing.shareAsync).not.toHaveBeenCalled();
+    expect(shareSpy).toHaveBeenCalledWith({
+      message: 'Giỗ bà nội\nNgày 10/01 Âm (15/02/2027 Dương)\nNhắc qua app NotePro',
+      title: 'Giỗ bà nội',
     });
   });
 });

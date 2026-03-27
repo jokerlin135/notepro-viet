@@ -24,13 +24,15 @@
 - [x] Verify reminder save surfaces the Android notification permission prompt
 - [x] Verify 360dp lunar picker readability and save CTA accessibility on device
 - [x] Verify reminder-only reminder notes survive a cold relaunch
+- [x] Verify local JSON export/import on Android file surfaces
+- [x] Verify share-card capture fidelity and Android share sheet image payload
+- [x] Verify reminder snackbar plus notification-status banner stacking on editor return
 - [ ] Verify exact alarm recovery -> settings handoff -> return path on Android
 - [ ] Verify real scheduled notification delivery and tap-to-open into the correct note
 - [ ] Verify Drive browser OAuth backup and restore return path
-- [ ] Verify local JSON export/import on Android file surfaces
 - [ ] Verify offline backup queue retries after connectivity restore and app foreground
-- [ ] Verify share-card capture fidelity, Android share sheet payload, and fallback text path
-- [ ] Verify snackbar/banner stacking and one-shot home highlight feel
+- [ ] Verify share fallback text path on a forced image-capture failure
+- [ ] Verify one-shot home highlight feel
 
 ## Release blockers
 
@@ -54,11 +56,11 @@
 ## Ship handoff path
 
 1. Close the remaining manual Android checks in `07-UAT.md`.
-2. Re-run `$gsd-verify-work 7` after closing the remaining notification, backup, and share gates.
+2. Re-run `$gsd-verify-work 7` after closing the remaining notification, exact-alarm, and backup gates.
 3. Run `$gsd-ship` only after the device blockers and external config prerequisites are closed.
 4. Run milestone close-out after PR/ship workflows are complete.
 
 ## Owner and outcome
 
 - Current owner: repository + release operator
-- Current decision: Phase 7 is complete as an execution phase, and live A53 verification has started closing Android gates, but v1 ship is still gated on notification delivery, remaining Android UAT, and external Google Drive OAuth setup
+- Current decision: Phase 7 is complete as an execution phase, and live A53 verification has now closed the local JSON and share-sheet/manual editor-feedback gates, but v1 ship is still gated on notification delivery, exact-alarm return-path confidence, and external Google Drive OAuth setup

@@ -1,4 +1,5 @@
 import { Share } from 'react-native';
+import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 
 import type { Note } from '../../types/note';
@@ -89,10 +90,14 @@ export async function shareReminderCardAsync({
       width: SHARE_CARD_WIDTH,
     });
 
-    await Share.share({
-      message: payload.fallbackMessage,
-      title: payload.title,
-      url: uri,
+    if (!(await Sharing.isAvailableAsync())) {
+      throw new Error('Native file sharing is unavailable.');
+    }
+
+    await Sharing.shareAsync(uri, {
+      dialogTitle: payload.title,
+      mimeType: 'image/png',
+      UTI: 'public.png',
     });
 
     return 'image';
