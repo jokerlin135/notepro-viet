@@ -147,3 +147,92 @@ jest.mock('expo-notifications', () => ({
   setNotificationChannelAsync: jest.fn(async () => null),
   setNotificationHandler: jest.fn(),
 }));
+
+jest.mock('expo-document-picker', () => ({
+  __esModule: true,
+  getDocumentAsync: jest.fn(async () => ({
+    canceled: true,
+    assets: [],
+  })),
+}));
+
+jest.mock('expo-file-system/legacy', () => ({
+  __esModule: true,
+  EncodingType: {
+    UTF8: 'utf8',
+  },
+  cacheDirectory: 'file:///cache/',
+  documentDirectory: 'file:///documents/',
+  readAsStringAsync: jest.fn(async () => '{"schemaVersion":1,"exportedAt":1,"notes":[]}'),
+  writeAsStringAsync: jest.fn(async () => undefined),
+}));
+
+jest.mock('expo-sharing', () => ({
+  __esModule: true,
+  isAvailableAsync: jest.fn(async () => true),
+  shareAsync: jest.fn(async () => undefined),
+}));
+
+jest.mock('expo-network', () => ({
+  __esModule: true,
+  getNetworkStateAsync: jest.fn(async () => ({
+    isConnected: true,
+    isInternetReachable: true,
+    type: 'WIFI',
+  })),
+}));
+
+jest.mock('expo-auth-session', () => {
+  const promptAsync = jest.fn(async () => ({
+    type: 'success',
+    params: {
+      code: 'mock-auth-code',
+    },
+  }));
+
+  class MockAuthRequest {
+    clientId: string;
+    codeVerifier?: string;
+    extraParams: Record<string, string>;
+    redirectUri: string;
+    responseType: string;
+    scopes?: string[];
+    usePKCE?: boolean;
+
+    constructor(config: {
+      clientId: string;
+      extraParams?: Record<string, string>;
+      redirectUri: string;
+      responseType: string;
+      scopes?: string[];
+      usePKCE?: boolean;
+    }) {
+      this.clientId = config.clientId;
+      this.codeVerifier = 'mock-code-verifier';
+      this.extraParams = config.extraParams ?? {};
+      this.redirectUri = config.redirectUri;
+      this.responseType = config.responseType;
+      this.scopes = config.scopes;
+      this.usePKCE = config.usePKCE;
+    }
+
+    async promptAsync() {
+      return promptAsync();
+    }
+  }
+
+  return {
+    __esModule: true,
+    AuthRequest: MockAuthRequest,
+    ResponseType: {
+      Code: 'code',
+    },
+    exchangeCodeAsync: jest.fn(async () => ({
+      accessToken: 'mock-access-token',
+    })),
+    makeRedirectUri: jest.fn(() => 'notepro://settings'),
+    __internal: {
+      promptAsync,
+    },
+  };
+});

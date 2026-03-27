@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { AppState } from 'react-native';
 import { useEffect } from 'react';
 
+import { flushQueuedGoogleDriveBackupAsync } from '../src/services/backup/googleDriveBackupService';
 import {
   configureReminderNotificationHandler,
   getNoteIdFromNotificationResponse,
@@ -58,7 +59,10 @@ export default function RootLayout() {
       lastAppState = nextAppState;
 
       if (shouldReschedule) {
-        void rescheduleAllReminderNotifications(useNoteStore.getState().notes);
+        const notes = useNoteStore.getState().notes;
+
+        void rescheduleAllReminderNotifications(notes);
+        void flushQueuedGoogleDriveBackupAsync(notes);
       }
     });
     const responseSubscription = Notifications.addNotificationResponseReceivedListener(

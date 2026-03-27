@@ -32,6 +32,7 @@ function DeleteFlowHarness() {
         menuVisible={false}
         notes={projection.items}
         onCreateNote={jest.fn()}
+        onOpenSettings={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={(id) => setPendingDeleteId(id)}
         onToggleMenu={jest.fn()}

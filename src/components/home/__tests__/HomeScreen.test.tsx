@@ -18,6 +18,7 @@ describe('HomeScreen', () => {
         menuVisible={false}
         notes={[]}
         onCreateNote={onCreateNote}
+        onOpenSettings={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={jest.fn()}
         onToggleMenu={jest.fn()}
@@ -67,6 +68,7 @@ describe('HomeScreen', () => {
           },
         ]}
         onCreateNote={jest.fn()}
+        onOpenSettings={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={jest.fn()}
         onToggleMenu={jest.fn()}
@@ -106,6 +108,7 @@ describe('HomeScreen', () => {
           },
         ]}
         onCreateNote={jest.fn()}
+        onOpenSettings={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={jest.fn()}
         onToggleMenu={jest.fn()}
@@ -155,6 +158,7 @@ describe('HomeScreen', () => {
           },
         ]}
         onCreateNote={jest.fn()}
+        onOpenSettings={jest.fn()}
         onOpenNote={jest.fn()}
         onRequestDelete={jest.fn()}
         onToggleMenu={jest.fn()}
@@ -164,5 +168,30 @@ describe('HomeScreen', () => {
     expect(getByTestId('note-card-note-highlight').props.accessibilityState).toEqual({
       selected: true,
     });
+  });
+
+  it('routes the overflow settings entry through the provided callback', () => {
+    const onOpenSettings = jest.fn();
+
+    const { getByTestId } = render(
+      <HomeScreen
+        header={{
+          kind: 'empty',
+          text: 'Không có ngày giỗ sắp tới',
+          todayLunarLabel: '8 tháng 2 Âm',
+        }}
+        menuVisible={true}
+        notes={[]}
+        onCreateNote={jest.fn()}
+        onOpenSettings={onOpenSettings}
+        onOpenNote={jest.fn()}
+        onRequestDelete={jest.fn()}
+        onToggleMenu={jest.fn()}
+      />
+    );
+
+    fireEvent.press(getByTestId('open-settings-menu-item'));
+
+    expect(onOpenSettings).toHaveBeenCalledTimes(1);
   });
 });

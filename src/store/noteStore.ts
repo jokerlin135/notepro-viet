@@ -16,6 +16,7 @@ export interface NoteStoreState {
   flushNote: (id: string) => void;
   discardDraftIfEmpty: (id: string) => void;
   deleteNote: (id: string) => void;
+  replaceAllNotes: (notes: Note[]) => void;
 }
 
 export function isNoteEmpty(note: Pick<Note, 'title' | 'body'>): boolean {
@@ -33,6 +34,11 @@ function createNoteId(): string {
 export function createNoteStore(initialNotes: Note[] = loadNotes()) {
   const pendingSaves = new Map<string, ReturnType<typeof setTimeout>>();
   const unsavedDraftIds = new Set<string>();
+
+  const clearPendingSaves = () => {
+    pendingSaves.forEach((timeout) => clearTimeout(timeout));
+    pendingSaves.clear();
+  };
 
   const cancelPendingSave = (id: string) => {
     const timeout = pendingSaves.get(id);
@@ -146,6 +152,14 @@ export function createNoteStore(initialNotes: Note[] = loadNotes()) {
         }));
 
         persistNotes();
+      },
+      replaceAllNotes: (notes) => {
+        clearPendingSaves();
+        unsavedDraftIds.clear();
+        set({
+          notes: [...notes],
+        });
+        saveNotes(notes);
       },
     };
   });

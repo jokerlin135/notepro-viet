@@ -14,6 +14,7 @@ type HomeScreenProps = {
   menuVisible: boolean;
   notes: HomeFeedItem[];
   onCreateNote: () => void;
+  onOpenSettings: () => void;
   onOpenNote: (id: string) => void;
   onRequestDelete: (id: string) => void;
   onToggleMenu: () => void;
@@ -25,6 +26,7 @@ export function HomeScreen({
   menuVisible,
   notes,
   onCreateNote,
+  onOpenSettings,
   onOpenNote,
   onRequestDelete,
   onToggleMenu,
@@ -44,7 +46,11 @@ export function HomeScreen({
 
           {menuVisible ? (
             <View style={styles.menu}>
-              <Pressable style={styles.menuItem}>
+              <Pressable
+                onPress={onOpenSettings}
+                style={styles.menuItem}
+                testID="open-settings-menu-item"
+              >
                 <AppText variant="noteBody">Cài đặt & Sao lưu</AppText>
               </Pressable>
               <View style={styles.menuDivider} />

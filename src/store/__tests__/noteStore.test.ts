@@ -65,4 +65,34 @@ describe('noteStore', () => {
     expect(store.getState().notes).toEqual([]);
     expect(loadNotes()).toEqual([]);
   });
+
+  it('replaces all persisted notes during restore and clears unsaved drafts', () => {
+    const store = createNoteStore();
+    const draft = store.getState().createDraft();
+
+    store.getState().updateDraft(draft.id, {
+      body: 'Bản nháp chưa lưu',
+    });
+
+    store.getState().replaceAllNotes([
+      {
+        ...createEmptyDraftNote('restored-note', 10),
+        title: 'Giỗ tổ',
+        body: 'Khôi phục từ backup',
+      },
+    ]);
+
+    expect(store.getState().notes).toEqual([
+      expect.objectContaining({
+        id: 'restored-note',
+        title: 'Giỗ tổ',
+      }),
+    ]);
+    expect(loadNotes()).toEqual([
+      expect.objectContaining({
+        id: 'restored-note',
+        title: 'Giỗ tổ',
+      }),
+    ]);
+  });
 });

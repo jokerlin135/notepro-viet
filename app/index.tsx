@@ -65,6 +65,10 @@ export default function HomeRoute() {
             params: { id },
           });
         }}
+        onOpenSettings={() => {
+          setMenuVisible(false);
+          router.push('/settings');
+        }}
         onRequestDelete={(id) => {
           setMenuVisible(false);
           setPendingDeleteId(id);
