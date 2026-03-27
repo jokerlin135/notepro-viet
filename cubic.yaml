@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://cubic.dev/schema/cubic-repository-config.schema.json
+
+version: 1
+
+reviews:
+  enabled: true
+  sensitivity: high
+  incremental_commits: true
+  check_drafts: true
+  architecture_diagrams: false
+  resolve_threads_when_addressed: true
+  custom_instructions: |
+    Review this repository like a senior Expo/React Native Android debug tester for a Vietnamese reminder app.
+
+    Prioritize high-signal findings:
+    - runtime crashes and navigation/deep-link failures
+    - lunar date conversion correctness and reminder scheduling regressions
+    - Android notification, permission, exact-alarm, and foreground/background lifecycle issues
+    - backup/restore data loss risks, overwrite mistakes, and Google Drive OAuth flow problems
+    - public-release config mistakes and accidental secret exposure
+
+    Be strict about user-visible regressions and data integrity.
+    Do not spend review budget on speculative refactors, style-only nits, or docs churn unless they hide a real delivery risk.
+    Prefer comments tied to concrete repro paths, failing scenarios, or release blockers.
+  ignore:
+    files:
+      - .planning/**
+      - plans/**
+      - assets/fonts/**
+      - assets/images/**
+      - package-lock.json
+      - expo-env.d.ts
+      - android/**
+      - ios/**
+      - dist/**
+      - web-build/**
+      - .expo/**
+    head_branches:
+      - wip/*
+      - spike/*
+    pr_labels:
+      - skip-review
+      - WIP
+      - draft
+  custom_rules:
+    - name: Android reminder runtime
+      description: >
+        Flag issues that can break notification delivery, exact alarms, permission recovery,
+        deep-link return into a note, or reminder re-schedule behavior on Android.
+      include:
+        - app/**
+        - src/components/reminder/**
+        - src/components/editor/**
+        - src/services/notifications/**
+        - src/store/**
+    - name: Lunar and reminder correctness
+      description: >
+        Check lunar date conversion, leap-month handling, next-occurrence projection,
+        and reminder-related edge cases that could cause wrong anniversary dates.
+      include:
+        - src/services/lunar/**
+        - src/services/home/**
+        - src/types/**
+        - src/services/noteColor.ts
+    - name: Data safety and backup integrity
+      description: >
+        Flag any change that could lose notes, corrupt backup payloads, break restore overwrite
+        flow, or regress Google Drive and local JSON backup behavior.
+      include:
+        - app/settings.tsx
+        - src/services/backup/**
+        - src/services/noteStorage.ts
+        - src/services/storage/**
+        - src/store/**
+        - src/components/settings/**
+    - name: Release and secret hygiene
+      description: >
+        Flag public-release configuration mistakes, unsafe environment handling, accidentally
+        committed credentials, and Expo build/config issues that could block shipping.
+      include:
+        - app.json
+        - eas.json
+        - package.json
+        - .env.example
+        - .gitignore
+
+pr_descriptions:
+  generate: true
+  instructions: |
+    Summarize user-visible impact first.
+    Call out Android behavior changes, reminder/backup risk, migration or config requirements,
+    and exact manual verification steps if the PR affects notifications, sharing, or backup flows.
+
+issues:
+  fix_with_cubic_buttons: true
+  pr_comment_fixes: true
+  fix_commits_to_pr: true
