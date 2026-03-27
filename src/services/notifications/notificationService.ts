@@ -24,6 +24,7 @@ async function scheduleDescriptorAsync(descriptor: ScheduledReminderNotification
     content: {
       body: descriptor.body,
       data: descriptor.data,
+      // Android uses the configured channel for sound behavior; iOS still needs explicit sound.
       sound: Platform.OS === 'ios' ? 'default' : undefined,
       title: descriptor.title,
     },
