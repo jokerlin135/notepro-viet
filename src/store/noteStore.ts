@@ -19,8 +19,12 @@ export interface NoteStoreState {
   replaceAllNotes: (notes: Note[]) => void;
 }
 
-export function isNoteEmpty(note: Pick<Note, 'title' | 'body'>): boolean {
-  return note.title.trim().length === 0 && note.body.trim().length === 0;
+export function isNoteEmpty(note: Pick<Note, 'title' | 'body' | 'reminder'>): boolean {
+  return (
+    note.title.trim().length === 0 &&
+    note.body.trim().length === 0 &&
+    note.reminder == null
+  );
 }
 
 function createNoteId(): string {

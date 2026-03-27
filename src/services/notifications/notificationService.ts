@@ -24,7 +24,7 @@ async function scheduleDescriptorAsync(descriptor: ScheduledReminderNotification
     content: {
       body: descriptor.body,
       data: descriptor.data,
-      sound: 'default',
+      sound: Platform.OS === 'ios' ? 'default' : undefined,
       title: descriptor.title,
     },
     trigger: {
@@ -69,7 +69,6 @@ export async function ensureReminderNotificationChannelAsync(): Promise<void> {
     importance: Notifications.AndroidImportance.HIGH,
     name: 'Nhắc ngày giỗ',
     showBadge: true,
-    sound: 'default',
     vibrationPattern: [0, 250, 250, 250],
   });
 }

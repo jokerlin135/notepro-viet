@@ -41,7 +41,7 @@ export default function Phase1SpikesScreen() {
         </View>
       ))}
 
-      <Link href="/" style={styles.link}>
+      <Link href={'/' as const} style={styles.link}>
         Return to home
       </Link>
     </ScrollView>

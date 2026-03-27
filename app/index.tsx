@@ -54,20 +54,20 @@ export default function HomeRoute() {
           setMenuVisible(false);
           const draft = createDraft();
           router.push({
-            pathname: '/note/[id]',
+            pathname: '/note/[id]' as const,
             params: { id: draft.id },
           });
         }}
         onOpenNote={(id) => {
           setMenuVisible(false);
           router.push({
-            pathname: '/note/[id]',
+            pathname: '/note/[id]' as const,
             params: { id },
           });
         }}
         onOpenSettings={() => {
           setMenuVisible(false);
-          router.push('/settings');
+          router.push('/settings' as const);
         }}
         onRequestDelete={(id) => {
           setMenuVisible(false);

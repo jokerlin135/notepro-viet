@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { colors, spacing } from '../../constants';
 import type { LunarSelection } from '../../services/lunar/lunarCalendar';
@@ -102,7 +102,13 @@ export function ReminderDateScreen({
         <View style={styles.headerSpacer} />
       </View>
 
-      <View style={styles.content}>
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+        style={styles.contentScroll}
+        testID="reminder-content-scroll"
+      >
         <View style={styles.intro}>
           <AppText variant="noteTitle">Chọn ngày âm lịch</AppText>
           <AppText color={colors.textSecondary} variant="noteBody">
@@ -197,7 +203,7 @@ export function ReminderDateScreen({
                 : `Nhắc chuẩn bị: trước ${prepDaysBefore} ngày`}
           </AppText>
         </View>
-      </View>
+      </ScrollView>
 
       <Pressable
         onPress={() =>
@@ -222,7 +228,9 @@ const styles = StyleSheet.create({
   screen: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.lg,
-    justifyContent: 'space-between',
+  },
+  contentScroll: {
+    flex: 1,
   },
   header: {
     minHeight: 52,
@@ -244,6 +252,7 @@ const styles = StyleSheet.create({
   },
   content: {
     gap: spacing.lg,
+    paddingBottom: spacing.lg,
   },
   intro: {
     borderRadius: 20,
@@ -272,6 +281,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.brandRed,
-    marginTop: spacing.xxl,
+    marginTop: spacing.lg,
   },
 });

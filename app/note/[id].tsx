@@ -40,7 +40,7 @@ export default function NoteEditorRoute() {
 
   useEffect(() => {
     if (noteId == null || note == null) {
-      router.replace('/');
+      router.replace('/' as const);
     }
   }, [note, noteId, router]);
 
@@ -133,7 +133,7 @@ export default function NoteEditorRoute() {
         }}
         onOpenReminder={() =>
           router.push({
-            pathname: '/note/[id]/reminder',
+            pathname: '/note/[id]/reminder' as const,
             params: { id: noteId },
           })
         }
@@ -170,7 +170,7 @@ export default function NoteEditorRoute() {
         onConfirm={() => {
           deleteNote(noteId);
           setDeleteDialogVisible(false);
-          router.replace('/');
+          router.replace('/' as const);
         }}
         visible={deleteDialogVisible}
       />

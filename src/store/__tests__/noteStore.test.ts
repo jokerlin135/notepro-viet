@@ -66,6 +66,45 @@ describe('noteStore', () => {
     expect(loadNotes()).toEqual([]);
   });
 
+  it('persists reminder-only drafts and keeps them when leaving the editor', () => {
+    const store = createNoteStore();
+    const draft = store.getState().createDraft();
+
+    store.getState().updateDraft(draft.id, {
+      prepDaysBefore: 3,
+      reminder: {
+        alertHour: 7,
+        daysBeforeAlert: 3,
+        isLeapMonth: false,
+        lunarDay: 7,
+        lunarMonth: 1,
+        repeat: 'yearly',
+      },
+    });
+    jest.advanceTimersByTime(NOTE_AUTOSAVE_DELAY_MS);
+
+    store.getState().discardDraftIfEmpty(draft.id);
+
+    expect(store.getState().notes).toEqual([
+      expect.objectContaining({
+        id: draft.id,
+        reminder: expect.objectContaining({
+          lunarDay: 7,
+          lunarMonth: 1,
+        }),
+      }),
+    ]);
+    expect(loadNotes()).toEqual([
+      expect.objectContaining({
+        id: draft.id,
+        reminder: expect.objectContaining({
+          lunarDay: 7,
+          lunarMonth: 1,
+        }),
+      }),
+    ]);
+  });
+
   it('replaces all persisted notes during restore and clears unsaved drafts', () => {
     const store = createNoteStore();
     const draft = store.getState().createDraft();

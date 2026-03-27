@@ -42,7 +42,7 @@ export default function ReminderDateRoute() {
 
   useEffect(() => {
     if (noteId == null || note == null) {
-      router.replace('/');
+      router.replace('/' as const);
     }
   }, [note, noteId, router]);
 

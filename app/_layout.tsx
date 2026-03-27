@@ -42,7 +42,7 @@ export default function RootLayout() {
       }
 
       router.push({
-        pathname: '/note/[id]',
+        pathname: '/note/[id]' as const,
         params: { id: noteId },
       });
       Notifications.clearLastNotificationResponse();

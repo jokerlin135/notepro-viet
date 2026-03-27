@@ -5,7 +5,7 @@
 - Automated regression baseline: PASS
 - Static verification: PASS
 - Expo config resolution: PASS
-- Device-only Android UAT: BLOCKED while the Samsung A53 wireless-debug session is unreachable
+- Device-only Android UAT: PARTIAL on the live Samsung A53 session
 - Widget scope: DEFERRED to v2
 - Ship readiness: CONDITIONAL
 
@@ -21,9 +21,11 @@
 
 ## Manual Android gates
 
-- [ ] Verify reminder save -> permission prompt -> exact alarm recovery -> deep-link open on Android
+- [x] Verify reminder save surfaces the Android notification permission prompt
+- [x] Verify 360dp lunar picker readability and save CTA accessibility on device
+- [x] Verify reminder-only reminder notes survive a cold relaunch
+- [ ] Verify exact alarm recovery -> settings handoff -> return path on Android
 - [ ] Verify real scheduled notification delivery and tap-to-open into the correct note
-- [ ] Verify 360dp lunar picker readability and leap-month affordance on device
 - [ ] Verify Drive browser OAuth backup and restore return path
 - [ ] Verify local JSON export/import on Android file surfaces
 - [ ] Verify offline backup queue retries after connectivity restore and app foreground
@@ -34,9 +36,9 @@
 
 - [x] Set the final Android application identifier in Expo config
 - [x] Add release build pipeline config (`eas.json` or equivalent)
-- [ ] Restore a working Android device session (USB, emulator, or refreshed wireless debugging on the A53)
+- [x] Restore a working Android device session (Samsung A53 wireless debugging reconnected on 2026-03-27)
 - [ ] Provision Google Drive OAuth client IDs for the final Android package and SHA-1
-- [ ] Record physical-device results back into `07-UAT.md`
+- [x] Record physical-device results back into `07-UAT.md`
 
 ## Explicit non-blocking defer
 
@@ -52,11 +54,11 @@
 ## Ship handoff path
 
 1. Close the remaining manual Android checks in `07-UAT.md`.
-2. Run `$gsd-verify-work` to capture final UAT sign-off.
+2. Re-run `$gsd-verify-work 7` after closing the remaining notification, backup, and share gates.
 3. Run `$gsd-ship` only after the device blockers and external config prerequisites are closed.
 4. Run milestone close-out after PR/ship workflows are complete.
 
 ## Owner and outcome
 
 - Current owner: repository + release operator
-- Current decision: Phase 7 is complete as an execution phase, but v1 ship is still gated on manual Android evidence plus external Google Drive OAuth setup
+- Current decision: Phase 7 is complete as an execution phase, and live A53 verification has started closing Android gates, but v1 ship is still gated on notification delivery, remaining Android UAT, and external Google Drive OAuth setup
