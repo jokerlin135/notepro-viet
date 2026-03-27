@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready for final verify-work
-stopped_at: Phase 7 executed; manual Android UAT and release setup remain
-last_updated: "2026-03-27T05:28:15Z"
+status: Final verify-work in progress
+stopped_at: Phase 7 execution complete; UAT is partial with 4 Android/release blockers remaining
+last_updated: "2026-03-27T11:35:00Z"
 progress:
   total_phases: 7
   completed_phases: 7
@@ -19,7 +19,7 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Automatic yearly lunar-to-Gregorian reminder conversion — users must never miss a family death anniversary.
-**Current focus:** Milestone close-out — device UAT, verify-work, and ship prep
+**Current focus:** Milestone close-out — close the last 4 Android/release blockers, complete verify-work, then ship prep
 
 ## Current Phase
 
@@ -74,6 +74,7 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 7 | Plan 02 complete | Widget spike result and runtime blocker framing are in place |
 | 7 | Plan 03 complete | Release checklist, final validation, and verify/ship handoff are in place |
 | 7 | Phase complete | Roadmap execution is complete; ready for final verify-work and ship steps |
+| 7 | Verify update | Live A53 verification is partial: local JSON import/export and share-sheet image payload are closed, while notification delivery, exact-alarm return, Drive OAuth return, and offline retry remain blocked |
 
 ## Decisions Log
 
@@ -102,12 +103,13 @@ See: .planning/PROJECT.md (updated 2026-03-26)
 | 7 | Keep Phase 7 bounded to blocker fixes, widget spike, and ship prep only | — Locked |
 | 7 | Plan Phase 7 as 3 plans across 2 waves | — Locked |
 | 7 | Defer home screen widget to v2 after Phase 7 spike | — Locked |
+| 7 | Treat final verify-work as a blocker-closure loop, not a feature phase | — Locked |
 
 ## Session Continuity
 
-Last session: 2026-03-27 12:28 +07
-Stopped at: Phase 7 executed; manual Android UAT and release setup remain
-Resume file: .planning/phases/07-testing-ship/07-RELEASE-CHECKLIST.md
+Last session: 2026-03-27 18:35 +07
+Stopped at: Verify-work is in progress; 5/9 UAT checks passed and 4 blockers remain before ship
+Resume file: .planning/phases/07-testing-ship/07-UAT.md
 
 ---
-*Last updated: 2026-03-27 after Phase 7 execution*
+*Last updated: 2026-03-27 after live Phase 7 verify updates*
