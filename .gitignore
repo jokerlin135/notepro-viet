@@ -33,12 +33,39 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
+.env.*
+!.env.example
 .env*.local
+
+# credentials and service keys
+*.cer
+*.crt
+*.der
+*.keystore
+credentials/
+service-account/
+service_key/
+secrets/
+secret.*
+*.credentials.*
 
 # typescript
 *.tsbuildinfo
 
 app-example
+
+# local AI/agent tooling
+.agent/
+.agents/
+.claude/
+.gemini/
+
+# binary artifacts
+*.aab
+*.apk
+*.ipa
+*.mp4
 
 # generated native folders
 /ios
