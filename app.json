@@ -8,6 +8,8 @@
     "scheme": "notepro",
     "userInterfaceStyle": "automatic",
     "android": {
+      "package": "com.notepro.viet",
+      "versionCode": 1,
       "permissions": [
         "SCHEDULE_EXACT_ALARM"
       ],
